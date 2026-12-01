@@ -1,0 +1,332 @@
+[
+ {
+  "id": 1,
+  "name": "Rose Petal Wedding Frame",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Real rose petals and pearls around a photo collage, set in a wooden frame.",
+  "images": [
+   "seed/1.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 2,
+  "name": "Rose Petal Frame, Landscape",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Wide wooden frame with petals, invitation card and photos preserved in resin.",
+  "images": [
+   "seed/2.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 3,
+  "name": "Silver Jubilee Plaque",
+  "cat": "Anniversary",
+  "occasion": "Anniversary",
+  "size": "",
+  "colour": "",
+  "desc": "Freeform resin plaque with dried flowers, silver and gold textures, and your photo.",
+  "images": [
+   "seed/3.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 4,
+  "name": "Rose Under Resin",
+  "cat": "Couple",
+  "occasion": "Couple",
+  "size": "",
+  "colour": "",
+  "desc": "Clear wavy resin plate with gold flakes, a red rose and your names, on a wooden easel.",
+  "images": [
+   "seed/4.webp"
+  ],
+  "video": "",
+  "featured": true,
+  "hidden": false
+ },
+ {
+  "id": 5,
+  "name": "Blush Floral Couple Keepsake",
+  "cat": "Couple",
+  "occasion": "Couple",
+  "size": "",
+  "colour": "",
+  "desc": "Blush resin with dried flowers, a rose and a cut-out photo of you both.",
+  "images": [
+   "seed/5.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 6,
+  "name": "Roman Numeral Photo Clock",
+  "cat": "Clocks",
+  "occasion": "Clocks",
+  "size": "",
+  "colour": "",
+  "desc": "A working clock with gold numerals, a golden stone rim and your photo at the centre.",
+  "images": [
+   "seed/6.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 7,
+  "name": "Floral Photo Collage",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Four photos framed in sparkle, surrounded by dried flowers and golden edges.",
+  "images": [
+   "seed/7.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 8,
+  "name": "Two Places, One Heart",
+  "cat": "Couple",
+  "occasion": "Couple",
+  "size": "",
+  "colour": "",
+  "desc": "A map keepsake linking two places with a pearl thread, with a preserved rose.",
+  "images": [
+   "seed/8.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 9,
+  "name": "Memorial Marble Plaque",
+  "cat": "Memorial",
+  "occasion": "Memorial",
+  "size": "",
+  "colour": "",
+  "desc": "Marbled resin with a portrait, dried flowers, pearls and a gold name.",
+  "images": [
+   "seed/9.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 11,
+  "name": "Family Beach Keepsake",
+  "cat": "Family & Baby",
+  "occasion": "Family & Baby",
+  "size": "",
+  "colour": "",
+  "desc": "Ocean-blue resin with sand, shells, pearls and a cut-out family photo.",
+  "images": [
+   "seed/11.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 12,
+  "name": "Newborn Memory Keepsake",
+  "cat": "Family & Baby",
+  "occasion": "Family & Baby",
+  "size": "",
+  "colour": "",
+  "desc": "Birth details, baby photos and tiny mittens preserved in resin.",
+  "images": [
+   "seed/12.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 13,
+  "name": "Invitation & Flower Frame",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Your wedding invitation, photo and preserved bouquet flowers in a wooden frame.",
+  "images": [
+   "seed/13.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 14,
+  "name": "Pearl & Petal Round",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "A round photo keepsake ringed with rose petals and pearls, on a mini easel.",
+  "images": [
+   "seed/14.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 15,
+  "name": "Blush Pearl Photo Plate",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Blush resin plate with crystal sparkle and cascading pearls around your photo.",
+  "images": [
+   "seed/15.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 16,
+  "name": "Blush Pearl Photo Plate II",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "A softer, pearlescent version with a gold edge and a brass stand.",
+  "images": [
+   "seed/16.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 17,
+  "name": "Golden Geode Couple Clock",
+  "cat": "Clocks",
+  "occasion": "Clocks",
+  "size": "",
+  "colour": "",
+  "desc": "White resin clock with a raw gold edge, names, date and a full-length photo.",
+  "images": [
+   "seed/17.webp"
+  ],
+  "video": "",
+  "featured": true,
+  "hidden": false
+ },
+ {
+  "id": 18,
+  "name": "Amethyst Glow Frame",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Purple resin with fairy lights, pearls and gold edging around your photo.",
+  "images": [
+   "seed/18.webp"
+  ],
+  "video": "",
+  "featured": true,
+  "hidden": false
+ },
+ {
+  "id": 19,
+  "name": "Rose Petal Glow Frame",
+  "cat": "Anniversary",
+  "occasion": "Anniversary",
+  "size": "",
+  "colour": "",
+  "desc": "Lavender resin with rose petals, gold leaf and warm fairy lights.",
+  "images": [
+   "seed/19.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 20,
+  "name": "Infinity Glow Keepsake",
+  "cat": "Anniversary",
+  "occasion": "Anniversary",
+  "size": "",
+  "colour": "",
+  "desc": "Sky-blue resin with a gold infinity symbol, names, date and fairy lights.",
+  "images": [
+   "seed/20.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 21,
+  "name": "Garland Glow Wedding Frame",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Preserved wedding garlands lit with warm LEDs on both sides of a teal panel with photos and invitation.",
+  "images": [
+   "seed/21.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 22,
+  "name": "Newborn Birth Details Frame",
+  "cat": "Family & Baby",
+  "occasion": "Family & Baby",
+  "size": "",
+  "colour": "",
+  "desc": "Baby photos, birth time, date, hospital and weight with dried flowers in a wooden frame.",
+  "images": [
+   "seed/22.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ },
+ {
+  "id": 23,
+  "name": "Rose Petal Invitation Frame",
+  "cat": "Wedding",
+  "occasion": "Wedding",
+  "size": "",
+  "colour": "",
+  "desc": "Dark rose petals and pearls around couple photos, your invitation and a gold infinity knot.",
+  "images": [
+   "seed/23.webp"
+  ],
+  "video": "",
+  "featured": false,
+  "hidden": false
+ }
+]

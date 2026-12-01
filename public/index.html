@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>TogetherTales Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@0;1&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>:root{--por:#F5F0E9;--rose:#C99E97;--esp:#241813;--bot:#56654F;--ln:rgba(36,24,19,.16)}*{box-sizing:border-box}
+body{margin:0;background:var(--por);color:var(--esp);font:300 16px/1.55 'Hanken Grotesk',system-ui,sans-serif;padding-bottom:90px}h1,h2{font:400 1.9rem 'Bodoni Moda',serif;margin:0}em{font-style:italic}
+.w{max-width:1100px;margin:0 auto;padding:18px}label{display:block;font:500 .7rem 'Hanken Grotesk';letter-spacing:.16em;text-transform:uppercase;margin:14px 0 6px;color:var(--bot)}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--ln);background:#fff;font:inherit;color:inherit;border-radius:0}textarea{min-height:84px}input:focus,textarea:focus{outline:2px solid var(--rose)}
+button{font:500 .74rem 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:13px 18px;border:1px solid var(--esp);background:var(--esp);color:var(--por);cursor:pointer}button.o{background:none;color:var(--esp)}button.d{background:none;color:#a33;border-color:#a33}button:disabled{opacity:.5}
+.cd{background:#fff;border:1px solid var(--ln);padding:26px;max-width:440px;margin:12vh auto}.n{font-size:.85rem;opacity:.7}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--ln);padding-bottom:16px;margin-bottom:16px}.rw{display:flex;gap:8px;flex-wrap:wrap}
+.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:760px){.g{grid-template-columns:repeat(4,1fr);gap:18px}}
+.it{background:#fff;border:1px solid var(--ln)}.it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#e8d9c0}.it.h img{opacity:.35}.it>div{padding:10px 12px;line-height:1.3}.it small{opacity:.65;display:block}
+.it nav{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 12px}.it nav button{padding:8px 9px;font-size:.62rem;letter-spacing:.08em}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0));box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:999px;padding:18px 26px;z-index:5}
+#m{position:fixed;inset:0;background:rgba(36,24,19,.6);display:none;overflow:auto;z-index:10}#m.o{display:block}#f{background:var(--por);max-width:580px;margin:0 auto;padding:22px;min-height:100%}
+.ph{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.ph div{position:relative;width:84px}.ph img{width:84px;aspect-ratio:4/5;object-fit:cover}.ph b{position:absolute;top:2px;right:2px;background:var(--esp);color:#fff;width:22px;height:22px;text-align:center;line-height:22px;cursor:pointer;font-weight:400}.ph span{position:absolute;left:2px;bottom:2px;background:var(--rose);font-size:.6rem;padding:0 5px}
+#t{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--esp);color:var(--por);padding:13px 20px;display:none;z-index:30;max-width:90vw;text-align:center}
+.ck{display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:1rem;color:var(--esp)}.ck input{width:auto}</style></head><body>
+<div id="lg" class="cd" hidden><h1>Owner <em>Studio</em></h1><p class="n">TogetherTales catalog manager. Private.</p><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="rw" style="margin-top:18px"><button id="go">Log in</button></div></div>
+<div id="ap" class="w" hidden><div class="bar"><div><h1>Catalog <em>studio</em></h1><span class="n" id="ct"></span></div><div class="rw"><button class="o" id="bk">Bulk upload</button><button class="o" id="out">Log out</button></div></div>
+<p class="n">Changes appear on the website instantly. Hidden designs and drafts stay saved but are not shown. Prices are never shown.</p><div id="im" class="rw" hidden style="margin:10px 0"><button id="ii">Import current catalog (22 designs)</button></div><div class="g" id="g"></div><button class="fab" id="ad">+ Add frame</button></div>
+<input id="bf" type="file" accept="image/*" multiple hidden>
+<div id="m"><form id="f"><h2 id="mt"></h2><label>Name</label><input id="n" required maxlength="80"><label>Category</label><input id="c" required list="cl"><datalist id="cl"><option>Wedding<option>Anniversary<option>Couple<option>Clocks<option>Family & Baby<option>Memorial</datalist>
+<label>Occasion</label><input id="o" placeholder="Wedding, Birthday, Housewarming…"><label>Size</label><input id="s" placeholder="12 x 15 inch"><label>Colour</label><input id="k" placeholder="Blush pink, teal…"><label>Description</label><textarea id="d" required maxlength="300"></textarea>
+<label>Photos (auto-cropped to 4:5, first is the cover)</label><div class="ph" id="ph"></div><input id="pf" type="file" accept="image/*" multiple style="margin-top:8px">
+<label>Short video (optional, max 24 MB)</label><div id="vd" class="n"></div><input id="vf" type="file" accept="video/*">
+<label class="ck"><input id="fe" type="checkbox"> Featured on homepage (first 3 featured are shown)</label><label class="ck"><input id="hd" type="checkbox"> Hidden / draft</label>
+<div class="rw" style="margin-top:20px"><button id="sv" type="submit">Save</button><button type="button" class="o" id="cx">Cancel</button></div></form></div><div id="t"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));let L=[],ix=null,F={};
+const tt=(m,ms=3500)=>{const e=$("#t");e.textContent=m;e.style.display="block";clearTimeout(tt.k);tt.k=setTimeout(()=>e.style.display="none",ms)};
+const api=async(p,o={})=>{const r=await fetch(p,{credentials:"same-origin",...o});if(r.status==401&&p!="/api/login"){view(0);throw new Error("Please log in")}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error "+r.status);return j};
+const save=()=>api("/api/products",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(L)});
+const up=async b=>(await api("/api/upload",{method:"POST",headers:{"content-type":b.type||"application/octet-stream"},body:b})).url;
+const crop=async f=>{const b=await createImageBitmap(f),c=document.createElement("canvas");c.width=900;c.height=1125;const x=c.getContext("2d"),s=Math.max(900/b.width,1125/b.height),w=b.width*s,h=b.height*s;x.drawImage(b,(900-w)/2,(1125-h)/2,w,h);return new Promise(r=>c.toBlob(r,"image/webp",.85))};
+const nid=()=>Math.max(0,...L.map(p=>+p.id))+1;
+function view(a){$("#lg").hidden=!!a;$("#ap").hidden=!a}
+async function boot(){try{if((await api("/api/me")).ok){L=await api("/api/products?all=1");view(1);draw()}else view(0)}catch(e){view(0)}}
+function draw(){$("#ct").textContent=L.length+" designs";$("#im").hidden=L.length>0;$("#g").innerHTML=L.map((p,i)=>`<div class="it ${p.hidden?"h":""}"><img src="${esc(p.images?.[0])}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.cat)}${p.featured?" · ★":""}${p.hidden?" · hidden":""}${p.video?" · video":""}</small></div><nav><button class="o" data-a="e" data-i="${i}">Edit</button><button class="o" data-a="h" data-i="${i}">${p.hidden?"Show":"Hide"}</button><button class="o" data-a="u" data-i="${i}">↑</button><button class="o" data-a="w" data-i="${i}">↓</button><button class="d" data-a="x" data-i="${i}">Del</button></nav></div>`).join("")}
+async function mut(fn,ok="Saved. Live now."){try{fn();draw();await save();tt(ok)}catch(e){tt(e.message,6000)}}
+$("#g").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,p=L[i],a=b.dataset.a;
+if(a=="e")return form(i);if(a=="h")return mut(()=>p.hidden=!p.hidden);if(a=="u"&&i>0)return mut(()=>L.splice(i-1,0,L.splice(i,1)[0]));if(a=="w"&&i<L.length-1)return mut(()=>L.splice(i+1,0,L.splice(i,1)[0]));
+if(a=="x"&&confirm(`Delete "${p.name}" permanently?`)){await mut(()=>L.splice(i,1));[...(p.images||[]),p.video].filter(u=>u&&u.startsWith("/media/")).forEach(u=>api("/api"+u,{method:"DELETE"}).catch(()=>{}))}};
+function form(i){ix=i;const p=i==null?{images:[],video:""}:L[i];F={images:[...(p.images||[])],video:p.video||""};$("#mt").textContent=i==null?"Add frame":"Edit frame";
+[["n","name"],["c","cat"],["o","occasion"],["s","size"],["k","colour"],["d","desc"]].forEach(([k,f])=>$("#"+k).value=p[f]||"");$("#fe").checked=!!p.featured;$("#hd").checked=!!p.hidden;$("#pf").value="";$("#vf").value="";ph();$("#m").classList.add("o")}
+function ph(){$("#ph").innerHTML=F.images.map((u,k)=>`<div><img src="${esc(u)}" alt=""><b data-k="${k}">×</b>${k?"":"<span>cover</span>"}</div>`).join("");$("#vd").textContent=F.video?"Video attached ✓ (choose another to replace)":""}
+$("#ph").onclick=e=>{const k=e.target.dataset.k;if(k!=null){F.images.splice(+k,1);ph()}};
+$("#pf").onchange=async e=>{for(const f of e.target.files){try{tt("Uploading photo…",60000);F.images.push(await up(await crop(f)));ph()}catch(x){tt(x.message,6000)}}tt("Photos added")};
+$("#vf").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>24*1048576)return tt("Video is over 24 MB. Compress it first.",6000);try{tt("Uploading video…",120000);F.video=await up(f);ph();tt("Video added")}catch(x){tt(x.message,6000)}};
+$("#cx").onclick=()=>$("#m").classList.remove("o");
+$("#f").onsubmit=async e=>{e.preventDefault();if(!F.images.length)return tt("Add at least one photo",5000);const p={id:ix==null?nid():L[ix].id,name:$("#n").value.trim(),cat:$("#c").value.trim(),occasion:$("#o").value.trim(),size:$("#s").value.trim(),colour:$("#k").value.trim(),desc:$("#d").value.trim(),images:F.images,video:F.video,featured:$("#fe").checked,hidden:$("#hd").checked};
+const b=$("#sv");b.disabled=true;try{ix==null?L.unshift(p):L[ix]=p;await save();draw();$("#m").classList.remove("o");tt("Saved. Live now.")}catch(x){tt(x.message,6000)}b.disabled=false};
+$("#ad").onclick=()=>form(null);$("#bk").onclick=()=>$("#bf").click();
+$("#bf").onchange=async e=>{const fs=[...e.target.files];let n=0;try{for(const f of fs){tt(`Uploading ${++n} of ${fs.length}…`,60000);L.unshift({id:nid(),name:f.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "),cat:"Draft",occasion:"",size:"",colour:"",desc:"Add a description.",images:[await up(await crop(f))],video:"",featured:false,hidden:true})}await save();draw();tt(`${fs.length} drafts added. Edit each one and untick Hidden to publish.`,7000)}catch(x){tt(x.message,6000)}e.target.value=""};
+$("#ii").onclick=async()=>{try{const s=await (await fetch("/seed/products.json")).json();let n=0;for(const p of s){tt(`Importing ${++n} of ${s.length}…`,120000);p.images=[await up(await (await fetch("/"+p.images[0])).blob())];L.push(p)}await save();draw();tt("Imported. Your website now reads from here.",6000)}catch(x){tt(x.message,6000)}};
+$("#go").onclick=async()=>{try{await api("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("#pw").value})});$("#pw").value="";boot()}catch(x){tt(x.message,5000)}};$("#pw").onkeydown=e=>e.key=="Enter"&&$("#go").click();
+$("#out").onclick=async()=>{await api("/api/logout").catch(()=>{});view(0)};boot();
+</script></body></html>
