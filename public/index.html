@@ -19,7 +19,6 @@
       --bronze: #7A5C38;
       --border: #E5DDD0;
       --danger: #9E3B33;
-      --ok: #2E6F40;
       --radius: 16px;
       --shadow: 0 10px 28px rgba(31, 26, 20, 0.06);
     }
@@ -99,7 +98,7 @@
       margin-bottom: 6px;
     }
     .input-row { position: relative; display: flex; align-items: center; }
-    input[type="text"], input[type="password"], input[type="search"], select, textarea {
+    input[type="text"], input[type="password"], input[type="search"], select {
       width: 100%;
       padding: 12px 14px;
       font-size: 16px;
@@ -111,8 +110,7 @@
       outline: none;
       transition: border-color 0.2s, background 0.2s;
     }
-    textarea { min-height: 76px; resize: vertical; }
-    input:focus, select:focus, textarea:focus {
+    input:focus, select:focus {
       border-color: var(--bronze);
       background: #FFFFFF;
     }
@@ -143,6 +141,7 @@
       text-decoration: none;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
     .btn-primary { background: var(--bronze); color: #FFF; width: 100%; }
     .btn-gold { background: var(--gold); color: var(--ink); }
     .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
@@ -151,7 +150,7 @@
       border-color: #E7C9C6;
       color: var(--danger);
     }
-    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 9px; }
+    .btn-sm { padding: 7px 9px; font-size: 12px; border-radius: 9px; }
 
     /* Sticky Header */
     header {
@@ -327,6 +326,18 @@
       padding: 3px 8px;
       border-radius: 999px;
     }
+    .badge-pos {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(250, 247, 242, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
     .badge-hidden {
       position: absolute;
       top: 8px;
@@ -368,6 +379,12 @@
       font-weight: 600;
       margin: 0 0 8px;
       color: var(--ink);
+    }
+    .order-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
     }
     .card-actions {
       margin-top: auto;
@@ -600,7 +617,7 @@
           </div>
         </div>
         <div class="header-actions">
-          <a href="https://togethertales.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Live Site</a>
+          <a href="https://togethertales.resinstudio.workers.dev" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Public Site</a>
           <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Lock</button>
         </div>
       </div>
@@ -885,6 +902,17 @@
       if (successMsg) showToast(successMsg);
     }
 
+    // Move Up / Move Down in master catalog order and save live
+    async function moveProduct(id, delta) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx < 0) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= products.length) return;
+      const [moved] = products.splice(idx, 1);
+      products.splice(targetIdx, 0, moved);
+      await saveProductsArray(delta < 0 ? 'Moved up & saved live' : 'Moved down & saved live');
+    }
+
     // 4:5 Auto-Crop & Compress to WebP
     function processImageTo4x5(file) {
       return new Promise((resolve, reject) => {
@@ -982,7 +1010,6 @@
       });
     }
 
-    // Tabs
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -1058,6 +1085,7 @@
       $('emptyFrames').classList.toggle('hidden', filtered.length > 0);
 
       filtered.forEach(item => {
+        const masterIdx = products.findIndex(p => p.id === item.id);
         const imgs = getItemImages(item);
         const cover = imgs[0] || '/logo.webp';
         const isHidden = !!item.hidden;
@@ -1068,11 +1096,16 @@
             <img src="${escapeAttr(cover)}" alt="${escapeAttr(item.title)}" loading="lazy" />
             ${isHidden ? '<span class="badge-hidden">Hidden</span>' : ''}
             ${imgs.length > 1 ? `<span class="badge-top-right">${imgs.length} photos</span>` : ''}
+            <span class="badge-pos">#${masterIdx + 1}</span>
             ${selectMode ? `<input type="checkbox" class="select-check" ${selectedIds.has(item.id) ? 'checked' : ''} />` : ''}
           </div>
           <div class="card-body">
             <div class="card-cat">${escapeHtml(item.category || 'Uncategorized')}</div>
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <div class="order-row">
+              <button type="button" class="btn btn-outline btn-sm up-btn" ${masterIdx <= 0 ? 'disabled' : ''}>↑ Move Up</button>
+              <button type="button" class="btn btn-outline btn-sm down-btn" ${masterIdx >= products.length - 1 ? 'disabled' : ''}>↓ Move Down</button>
+            </div>
             <div class="card-actions">
               <button type="button" class="btn btn-outline btn-sm edit-btn">Edit</button>
               <button type="button" class="btn btn-outline btn-sm hide-btn">${isHidden ? 'Show' : 'Hide'}</button>
@@ -1088,6 +1121,8 @@
             updateBulkBar();
           });
         }
+        card.querySelector('.up-btn').addEventListener('click', () => moveProduct(item.id, -1));
+        card.querySelector('.down-btn').addEventListener('click', () => moveProduct(item.id, 1));
         card.querySelector('.edit-btn').addEventListener('click', () => openEditModal(item));
         card.querySelector('.hide-btn').addEventListener('click', () => toggleHideFrame(item.id));
         card.querySelector('.dup-btn').addEventListener('click', () => duplicateFrame(item));
@@ -1120,7 +1155,6 @@
       await saveProductsArray('Frame deleted', true);
     }
 
-    // Selection & Bulk Actions
     $('dockSelectBtn').addEventListener('click', () => {
       selectMode = !selectMode;
       if (!selectMode) selectedIds.clear();
@@ -1151,7 +1185,6 @@
       await saveProductsArray('Deleted selected frames', true);
     });
 
-    // Categories
     function renderCategories() {
       const list = $('catList');
       list.innerHTML = '';
@@ -1210,7 +1243,6 @@
       }
     });
 
-    // Add / Edit Frame Sheet
     $('dockAddBtn').addEventListener('click', () => {
       $('modalTitle').textContent = 'Add Resin Frame';
       $('editFrameId').value = '';
@@ -1272,7 +1304,7 @@
         if (existingIdx >= 0) products[existingIdx] = entry;
         else products.unshift(entry);
 
-        await saveProductsArray('Live on TogetherTales.in');
+        await saveProductsArray('Live on public site');
         $('frameModal').classList.remove('open');
       } catch (err) {
         showToast(err.message || 'Save failed');
@@ -1282,7 +1314,6 @@
       }
     });
 
-    // Bulk Photo Modal
     $('dockBulkBtn').addEventListener('click', () => {
       $('bulkStatus').textContent = '';
       populateCategorySelects(activeFilter !== 'All' ? activeFilter : (categories[0] || 'Memorial Keepsake'));
@@ -1323,7 +1354,6 @@
       }
     });
 
-    // Backup Export & Restore
     $('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify({ categories, products }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
