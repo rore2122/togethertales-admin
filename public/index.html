@@ -1,122 +1,967 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#F5F0E9">
-<title>TogetherTales Studio</title><link rel="icon" href="logo.webp">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz@0,6..96;1,6..96&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
-<style>:root{--por:#F5F0E9;--rose:#C99E97;--esp:#241813;--bot:#56654F;--ch:#DCC9A9;--ln:rgba(36,24,19,.14);--e:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}html.lenis{scroll-behavior:auto}
-body{margin:0;background:var(--por);color:var(--esp);font:300 16px/1.55 'Hanken Grotesk',system-ui,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;margin:0;line-height:1.05}em{font-style:italic}
-.w{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}.sm{font:500 .66rem 'Hanken Grotesk';letter-spacing:.2em;text-transform:uppercase}
-label.l{display:block;margin:16px 0 6px;color:var(--bot)}
-input,select,textarea{width:100%;padding:14px;border:1px solid var(--ln);background:#fff;font:inherit;color:inherit;border-radius:12px;transition:border-color .3s,box-shadow .3s}input:focus,textarea:focus,select:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px rgba(201,158,151,.25)}textarea{min-height:90px;resize:vertical}
-button{font:500 .7rem 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:14px 20px;border:1px solid var(--esp);background:var(--esp);color:var(--por);cursor:pointer;border-radius:999px;transition:transform .5s var(--e),background .4s,color .4s,opacity .3s}button:active{transform:scale(.96)}button.o{background:transparent;color:var(--esp)}button.o:hover{background:var(--esp);color:var(--por)}button.d{background:transparent;color:#a33;border-color:#a33}button:disabled{opacity:.45}
-/* login */
-#lg{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 0,#FFE9C4,var(--por) 60%)}#lg .c{width:100%;max-width:420px;text-align:center;background:#fff;border:1px solid var(--ln);border-radius:28px;padding:34px 28px;box-shadow:0 30px 80px rgba(36,24,19,.12);animation:up 1s var(--e) both}
-#lg img{width:190px;margin:0 auto 6px;mix-blend-mode:multiply;display:block}#lg p{opacity:.65;margin:4px 0 22px}.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;padding:9px 14px;background:none;color:var(--esp);border:0}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
-/* header */
-header{position:sticky;top:0;z-index:20;background:rgba(245,240,233,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top,0)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:68px}header img{height:46px;mix-blend-mode:multiply}header .b{display:flex;gap:8px;align-items:center}header .b button{padding:11px 16px}
-#st{font-size:.74rem;opacity:.6;margin-right:6px}
-.hero{padding:34px 0 10px}.hero h1{font-size:clamp(2.2rem,6vw,3.8rem)}.hero p{margin:6px 0 0;opacity:.65}
-.sts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}@media(min-width:760px){.sts{grid-template-columns:repeat(5,1fr)}}
-.sc{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:16px;animation:up .8s var(--e) both}.sc b{display:block;font:400 2rem 'Bodoni Moda',serif;line-height:1}.sc span{opacity:.6;font-size:.8rem}
-.tb{position:sticky;top:calc(68px + env(safe-area-inset-top,0));z-index:15;background:linear-gradient(var(--por) 82%,transparent);padding:10px 0 14px}
-.tb input{border-radius:999px;padding-left:20px}.ch{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none;padding-bottom:2px}.ch::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--ln);background:#fff;font-size:.82rem;cursor:pointer;transition:.4s var(--e);letter-spacing:0;text-transform:none;font-weight:400;color:var(--esp)}.chip.on{background:var(--esp);color:var(--por);border-color:var(--esp)}
-/* grid */
-.g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:760px){.g{grid-template-columns:repeat(4,1fr);gap:20px}}
-.it{background:#fff;border:1px solid var(--ln);border-radius:20px;overflow:hidden;position:relative;animation:up .9s var(--e) both;animation-delay:calc(var(--i)*45ms);transition:box-shadow .5s,transform .5s var(--e)}.it:hover{box-shadow:0 18px 40px rgba(36,24,19,.14);transform:translateY(-3px)}
-.it .im{aspect-ratio:4/5;background:var(--ch);overflow:hidden;position:relative;cursor:pointer}.it img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--e)}.it:hover img{transform:scale(1.05)}.it.h img{opacity:.35;filter:grayscale(.6)}
-.bd{position:absolute;left:8px;top:8px;display:flex;gap:5px;flex-wrap:wrap}.bd i{font:500 .58rem 'Hanken Grotesk';letter-spacing:.12em;text-transform:uppercase;background:rgba(245,240,233,.92);padding:4px 8px;border-radius:99px;font-style:normal}
-.it .tx{padding:12px 14px 4px;line-height:1.3}.it small{opacity:.6;display:block}.it nav{display:flex;gap:4px;padding:6px 8px 12px;flex-wrap:wrap}.it nav button{padding:8px 10px;font-size:.78rem;letter-spacing:0;border-radius:10px;border-color:var(--ln);color:var(--esp);background:#fff}
-.ck{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(36,24,19,.35);display:none;place-items:center;color:#fff;font-size:.8rem}.sm-on .ck{display:grid}.it.sel .ck{background:var(--bot)}.it.sel{outline:3px solid var(--bot)}
-.em{grid-column:1/-1;text-align:center;padding:60px 10px;opacity:.7}.sk{aspect-ratio:4/6;border-radius:20px;background:linear-gradient(100deg,#eadfce 30%,#f6efe3 50%,#eadfce 70%) 0/250% 100%;animation:sh 1.4s infinite}@keyframes sh{to{background-position:-150% 0}}
-/* dock + fab */
-.dk{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0));transform:translateX(-50%);z-index:30;display:flex;gap:8px;background:rgba(36,24,19,.94);padding:8px;border-radius:999px;box-shadow:0 18px 50px rgba(0,0,0,.3)}.dk button{border:0;background:transparent;color:var(--por);padding:13px 20px}.dk .p{background:var(--por);color:var(--esp)}
-#bb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0));transform:translate(-50%,200%);z-index:31;display:flex;gap:6px;background:var(--bot);padding:8px;border-radius:999px;transition:transform .7s var(--e);max-width:94vw;overflow-x:auto}#bb.on{transform:translateX(-50%)}#bb button{border:0;background:transparent;color:#fff;padding:12px 14px;white-space:nowrap}
-/* sheet */
-#m{position:fixed;inset:0;z-index:50;background:rgba(36,24,19,.55);backdrop-filter:blur(4px);display:none;opacity:0;transition:opacity .5s}#m.o{display:block}#m.s{opacity:1}
-#f{position:absolute;left:0;right:0;bottom:0;max-height:94svh;overflow:auto;background:var(--por);border-radius:28px 28px 0 0;padding:8px clamp(18px,4vw,34px) calc(24px + env(safe-area-inset-bottom,0));transform:translateY(100%);transition:transform .8s var(--e);max-width:640px;margin:0 auto}#m.s #f{transform:none}
-.gr{width:44px;height:4px;border-radius:4px;background:var(--ln);margin:6px auto 14px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-#dz{border:1.5px dashed var(--rose);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:rgba(201,158,151,.08);transition:.4s}#dz.dr{background:rgba(201,158,151,.25)}#dz input{display:none}
-.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.ph div{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;cursor:pointer}.ph img{width:100%;height:100%;object-fit:cover}.ph b{position:absolute;top:4px;right:4px;background:var(--esp);color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;line-height:24px;font-weight:400}.ph span{position:absolute;left:4px;bottom:4px;background:var(--rose);font-size:.58rem;padding:2px 7px;border-radius:99px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
-.tg{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:1rem}.tg input{width:20px;height:20px;accent-color:var(--bot)}
-#pb{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--rose),var(--bot));z-index:99;transition:width .2s}
-#t{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0));transform:translate(-50%,20px);background:var(--esp);color:var(--por);padding:13px 20px;border-radius:16px;opacity:0;pointer-events:none;z-index:99;max-width:92vw;text-align:center;transition:.5s var(--e);display:flex;gap:14px;align-items:center}#t.on{opacity:1;transform:translateX(-50%);pointer-events:auto}#t button{padding:6px 12px;font-size:.66rem;background:var(--rose);color:var(--esp);border:0}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}</style></head><body>
-<div id="pb"></div>
-<div id="lg" hidden><div class="c"><img src="logo.webp" alt="TogetherTales"><h2 style="font-size:1.9rem">Owner <em>Studio</em></h2><p>Private catalog manager</p><div class="pw"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" autofocus><button id="eye" type="button" aria-label="Show password">Show</button></div><button id="go" style="width:100%;margin-top:14px;padding:17px">Enter studio</button></div></div>
-<div id="ap" hidden>
-<header><div class="w"><img src="logo.webp" alt="TogetherTales"><div class="b"><span id="st"></span><button class="o" id="vw">View site</button><button class="o" id="mn">Menu</button></div></div></header>
-<main class="w"><div class="hero"><span class="sm" style="color:var(--bot)">Owner studio</span><h1>Your <em>catalog</em></h1><p>Everything you change appears on the website instantly. Prices are never shown.</p></div>
-<div class="sts" id="sts"></div>
-<div class="tb"><input id="q" type="search" placeholder="Search name, category, colour…"><div class="ch" id="fl"></div><div class="ch" id="cc"></div></div>
-<div id="im" class="em" hidden><h3 style="font-size:1.8rem">Your studio is empty</h3><p>Bring in your existing 22 designs with one tap.</p><button id="ii">Import current catalog</button></div>
-<div class="g" id="g"></div></main>
-<div class="dk" id="dk"><button id="ad" class="p">+ Add frame</button><button id="bk">Bulk upload</button><button id="sl">Select</button></div>
-<div id="bb"><span class="sm" id="bn" style="color:#fff;align-self:center;padding:0 10px"></span><button data-b="h">Hide</button><button data-b="s">Show</button><button data-b="f">Feature</button><button data-b="x">Delete</button><button data-b="c">Done</button></div></div>
-<input id="bf" type="file" accept="image/*" multiple hidden><input id="rf" type="file" accept="application/json" hidden>
-<div id="m" data-lenis-prevent><form id="f"><div class="gr"></div><h2 id="mt" style="font-size:2rem;margin-bottom:6px"></h2>
-<label class="l sm">Name</label><input id="n" required maxlength="80"><label class="l sm">Category</label><input id="c" required list="cl"><datalist id="cl"><option>Wedding<option>Anniversary<option>Couple<option>Clocks<option>Family & Baby<option>Memorial</datalist>
-<div class="f2"><div><label class="l sm">Occasion</label><input id="o"></div><div><label class="l sm">Size</label><input id="s" placeholder="12 x 15 in"></div></div><label class="l sm">Colour</label><input id="k"><label class="l sm">Description</label><textarea id="d" required maxlength="300"></textarea>
-<label class="l sm">Photos · tap a photo to make it the cover</label><label id="dz"><input id="pf" type="file" accept="image/*" multiple><b style="font-weight:500">Drop photos here or tap to choose</b><br><span style="opacity:.6;font-size:.85rem">Auto-cropped to 4:5</span></label><div class="ph" id="ph"></div>
-<label class="l sm">Short video (optional, max 24 MB)</label><div id="vd" style="opacity:.7;font-size:.9rem"></div><input id="vf" type="file" accept="video/*">
-<label class="tg"><input id="fe" type="checkbox"> Featured on homepage (first 3 featured)</label><label class="tg"><input id="hd" type="checkbox"> Hidden / draft</label>
-<div style="display:flex;gap:10px;margin-top:22px"><button id="sv" type="submit" style="flex:1;padding:17px">Save</button><button type="button" class="o" id="cx">Cancel</button></div></form></div>
-<div id="t"><span id="tm"></span></div>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script>
-const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const SITE="https://togethertales.resinstudio.workers.dev";let L=[],ST={q:"",f:"all",c:"All"},SEL=new Set,sm=false,F={},ed=null,LN=null,tk;
-if(window.Lenis&&!matchMedia("(prefers-reduced-motion:reduce)").matches){LN=new Lenis({lerp:.1});const r=t=>{LN.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
-const toast=(m,ms=3500,a,fn)=>{const t=$("#t");$("#tm").textContent=m;t.querySelector("button")?.remove();if(a){const b=document.createElement("button");b.textContent=a;b.onclick=()=>{fn();t.classList.remove("on")};t.append(b)}t.classList.add("on");clearTimeout(tk);tk=setTimeout(()=>t.classList.remove("on"),ms)};
-const api=async(p,o={})=>{const r=await fetch(p,{credentials:"same-origin",...o});if(r.status==401&&p!="/api/login"){view(0);throw new Error("Please log in")}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error "+r.status);return j};
-const save=async()=>{$("#st").textContent="Saving…";await api("/api/products",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(L)});$("#st").textContent="All changes saved ✓"};
-const up=(b,pg)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open("POST","/api/upload");x.setRequestHeader("content-type",b.type||"application/octet-stream");x.upload.onprogress=e=>{if(e.lengthComputable){$("#pb").style.width=e.loaded/e.total*100+"%"}};x.onload=()=>{$("#pb").style.width="0";try{const j=JSON.parse(x.responseText);x.status<300?res(j.url):rej(new Error(j.error||"Upload failed"))}catch{rej(new Error("Upload failed"))}};x.onerror=()=>rej(new Error("Network error"));x.send(b)});
-const crop=async f=>{const b=await createImageBitmap(f),c=document.createElement("canvas");c.width=900;c.height=1125;const x=c.getContext("2d"),s=Math.max(900/b.width,1125/b.height),w=b.width*s,h=b.height*s;x.drawImage(b,(900-w)/2,(1125-h)/2,w,h);return new Promise(r=>c.toBlob(r,"image/webp",.85))};
-const nid=()=>Math.max(0,...L.map(p=>+p.id))+1,by=id=>L.find(p=>p.id==id),inUse=(u,ex)=>L.some(p=>p!==ex&&((p.images||[]).includes(u)||p.video==u));
-const view=a=>{$("#lg").hidden=!!a;$("#ap").hidden=!a;if(!a)setTimeout(()=>$("#pw").focus(),50)};
-async function boot(){try{if((await api("/api/me")).ok){$("#g").innerHTML='<div class="sk"></div>'.repeat(4);view(1);L=await api("/api/products?all=1");draw()}else view(0)}catch(e){view(0)}}
-const vis=()=>L.filter(p=>(ST.c=="All"||p.cat==ST.c)&&(!ST.q||[p.name,p.cat,p.occasion,p.colour,p.size].join(" ").toLowerCase().includes(ST.q))&&(ST.f=="all"||(ST.f=="live"&&!p.hidden)||(ST.f=="hidden"&&p.hidden)||(ST.f=="featured"&&p.featured)||(ST.f=="video"&&p.video)));
-function draw(){const live=L.filter(p=>!p.hidden).length;$("#sts").innerHTML=[["Total",L.length],["Live",live],["Hidden",L.length-live],["Featured",L.filter(p=>p.featured).length],["With video",L.filter(p=>p.video).length]].map(([a,b],i)=>`<div class="sc" style="animation-delay:${i*60}ms"><b>${b}</b><span>${a}</span></div>`).join("");
-$("#fl").innerHTML=[["all","All"],["live","Live"],["hidden","Hidden"],["featured","Featured"],["video","Video"]].map(([k,n])=>`<button class="chip ${ST.f==k?"on":""}" data-f="${k}">${n}</button>`).join("");
-$("#cc").innerHTML=["All",...new Set(L.map(p=>p.cat).filter(Boolean))].map(c=>`<button class="chip ${ST.c==c?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-$("#im").hidden=L.length>0;const v=vis();document.body.classList.toggle("sm-on",sm);
-$("#g").innerHTML=v.length?v.map((p,i)=>`<div class="it ${p.hidden?"h":""} ${SEL.has(p.id)?"sel":""}" style="--i:${Math.min(i,12)}" data-id="${p.id}"><div class="im" data-a="${sm?"k":"e"}"><img src="${esc(p.images?.[0])}" alt="" loading="lazy"><div class="bd">${p.featured?"<i>★ Featured</i>":""}${p.hidden?"<i>Hidden</i>":""}${p.video?"<i>▶ Video</i>":""}</div><div class="ck">✓</div></div><div class="tx"><b style="font-weight:500">${esc(p.name)}</b><small>${esc(p.cat)}${p.occasion&&p.occasion!=p.cat?" · "+esc(p.occasion):""}</small></div><nav><button data-a="e">Edit</button><button data-a="h">${p.hidden?"Show":"Hide"}</button><button data-a="s">${p.featured?"★":"☆"}</button><button data-a="d" title="Duplicate">⧉</button><button data-a="u">↑</button><button data-a="w">↓</button><button data-a="x" style="color:#a33">🗑</button></nav></div>`).join(""):(L.length?'<div class="em">No designs match.</div>':"");
-$("#bb").classList.toggle("on",sm);$("#dk").style.display=sm?"none":"flex";$("#bn").textContent=SEL.size+" selected"}
-async function mut(fn,ok="Saved. Live now."){try{fn();draw();await save();toast(ok)}catch(e){toast(e.message,6000);try{L=await api("/api/products?all=1");draw()}catch(_){}}}
-const rmMedia=p=>[...(p.images||[]),p.video].filter(u=>u&&u.startsWith("/media/")&&!inUse(u,p)).forEach(u=>api("/api"+u,{method:"DELETE"}).catch(()=>{}));
-function del(ids){const rm=L.filter(p=>ids.includes(p.id)),snap=JSON.stringify(L);let undone=false;mut(()=>L=L.filter(p=>!ids.includes(p.id)),`Deleted ${rm.length}`);toast(`Deleted ${rm.length}`,7000,"Undo",async()=>{undone=true;L=JSON.parse(snap);draw();await save();toast("Restored")});setTimeout(()=>{if(!undone)rm.forEach(rmMedia)},8000)}
-$("#g").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=+b.closest(".it").dataset.id,p=by(id),a=b.dataset.a,i=L.indexOf(p);
-if(a=="k"){SEL.has(id)?SEL.delete(id):SEL.add(id);return draw()}if(a=="e")return form(p);if(a=="h")return mut(()=>p.hidden=!p.hidden);if(a=="s")return mut(()=>p.featured=!p.featured);
-if(a=="d")return mut(()=>L.splice(i+1,0,{...p,id:nid(),name:p.name+" copy",hidden:true,featured:false}),"Duplicated as hidden draft");
-if(a=="u"&&i>0)return mut(()=>L.splice(i-1,0,L.splice(i,1)[0]),"Moved");if(a=="w"&&i<L.length-1)return mut(()=>L.splice(i+1,0,L.splice(i,1)[0]),"Moved");
-if(a=="x"&&confirm(`Delete "${p.name}"?`))del([id])};
-$("#fl").onclick=e=>{const f=e.target.dataset.f;if(f){ST.f=f;draw()}};$("#cc").onclick=e=>{const c=e.target.dataset.c;if(c){ST.c=c;draw()}};$("#q").oninput=e=>{ST.q=e.target.value.toLowerCase();draw()};
-$("#sl").onclick=()=>{sm=true;SEL.clear();draw()};
-$("#bb").onclick=e=>{const a=e.target.dataset.b;if(!a)return;const ids=[...SEL];if(a=="c"){sm=false;SEL.clear();return draw()}if(!ids.length)return toast("Select some designs first");
-if(a=="x"){if(confirm(`Delete ${ids.length} designs?`)){del(ids);sm=false;SEL.clear()}return}mut(()=>L.forEach(p=>{if(ids.includes(p.id)){if(a=="h")p.hidden=true;if(a=="s")p.hidden=false;if(a=="f")p.featured=true}}));sm=false;SEL.clear();draw()};
-// form
-const sheet=o=>{const m=$("#m");if(o){m.classList.add("o");requestAnimationFrame(()=>m.classList.add("s"));document.body.style.overflow="hidden";LN&&LN.stop()}else{m.classList.remove("s");setTimeout(()=>{m.classList.remove("o");document.body.style.overflow="";LN&&LN.start()},600)}};
-function form(p){ed=p||null;p=p||{};F={images:[...(p.images||[])],video:p.video||""};$("#mt").textContent=ed?"Edit frame":"Add frame";[["n","name"],["c","cat"],["o","occasion"],["s","size"],["k","colour"],["d","desc"]].forEach(([k,f])=>$("#"+k).value=p[f]||"");$("#fe").checked=!!p.featured;$("#hd").checked=!!p.hidden;$("#pf").value="";$("#vf").value="";ph();sheet(1)}
-function ph(){$("#ph").innerHTML=F.images.map((u,k)=>`<div data-k="${k}"><img src="${esc(u)}" alt=""><b data-x="${k}">×</b>${k?"":"<span>Cover</span>"}</div>`).join("");$("#vd").textContent=F.video?"Video attached ✓ (choose another to replace)":""}
-$("#ph").onclick=e=>{const x=e.target.dataset.x;if(x!=null){F.images.splice(+x,1);return ph()}const d=e.target.closest("[data-k]");if(d){const k=+d.dataset.k;F.images.unshift(F.images.splice(k,1)[0]);ph()}};
-async function addPhotos(fs){for(const f of fs){if(!f.type.startsWith("image/"))continue;try{toast("Uploading photo…",60000);F.images.push(await up(await crop(f)));ph()}catch(x){toast(x.message,6000)}}toast("Photos added")}
-$("#pf").onchange=e=>addPhotos(e.target.files);const dz=$("#dz");["dragover","dragenter"].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.add("dr")}));["dragleave","drop"].forEach(v=>dz.addEventListener(v,e=>{e.preventDefault();dz.classList.remove("dr")}));dz.addEventListener("drop",e=>addPhotos(e.dataTransfer.files));
-$("#vf").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>24*1048576)return toast("Video is over 24 MB. Compress it first.",6000);try{toast("Uploading video…",120000);F.video=await up(f);ph();toast("Video added")}catch(x){toast(x.message,6000)}};
-$("#cx").onclick=()=>sheet(0);$("#m").onclick=e=>{if(e.target.id=="m")sheet(0)};
-$("#f").onsubmit=async e=>{e.preventDefault();if(!F.images.length)return toast("Add at least one photo",5000);const p={id:ed?ed.id:nid(),name:$("#n").value.trim(),cat:$("#c").value.trim(),occasion:$("#o").value.trim(),size:$("#s").value.trim(),colour:$("#k").value.trim(),desc:$("#d").value.trim(),images:F.images,video:F.video,featured:$("#fe").checked,hidden:$("#hd").checked};
-const b=$("#sv");b.disabled=true;try{if(ed){const old={...ed};L[L.indexOf(ed)]=p;rmMedia({images:(old.images||[]).filter(u=>!p.images.includes(u)),video:old.video!=p.video?old.video:""})}else L.unshift(p);draw();await save();sheet(0);toast("Saved. Live now.")}catch(x){toast(x.message,6000)}b.disabled=false};
-$("#ad").onclick=()=>form();$("#bk").onclick=()=>$("#bf").click();
-$("#bf").onchange=async e=>{const fs=[...e.target.files];let n=0;try{for(const f of fs){toast(`Uploading ${++n} of ${fs.length}…`,60000);L.unshift({id:nid(),name:f.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "),cat:"Draft",occasion:"",size:"",colour:"",desc:"Add a description.",images:[await up(await crop(f))],video:"",featured:false,hidden:true})}draw();await save();toast(`${fs.length} drafts added. Edit each one and untick Hidden to publish.`,7000)}catch(x){toast(x.message,6000)}e.target.value=""};
-$("#ii").onclick=async()=>{try{const s=await (await fetch("/seed/products.json")).json();let n=0;for(const p of s){toast(`Importing ${++n} of ${s.length}…`,120000);p.images=[await up(await (await fetch("/"+p.images[0])).blob())];L.push(p);draw()}await save();toast("Imported. Your website now reads from here.",6000)}catch(x){toast(x.message,6000)}};
-// menu: backup / restore / logout
-$("#mn").onclick=()=>{const c=prompt("Type: backup, restore or logout");if(c=="backup"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(L,null,1)],{type:"application/json"}));a.download="togethertales-backup.json";a.click()}else if(c=="restore")$("#rf").click();else if(c=="logout")api("/api/logout").catch(()=>{}).then(()=>view(0))};
-$("#rf").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j))throw 0;if(confirm(`Replace the catalog with ${j.length} designs from this backup?`)){L=j;draw();await save();toast("Backup restored")}}catch{toast("That is not a valid backup file",5000)}e.target.value=""};
-$("#vw").onclick=()=>open(SITE,"_blank");
-// login (key handler must not return false, which would block typing)
-$("#eye").onclick=()=>{const p=$("#pw"),s=p.type=="password";p.type=s?"text":"password";$("#eye").textContent=s?"Hide":"Show"};
-$("#go").onclick=async()=>{const b=$("#go");b.disabled=true;try{await api("/api/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({password:$("#pw").value})});$("#pw").value="";boot()}catch(x){toast(x.message,5000)}b.disabled=false};
-$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#go").click()});
-boot();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TogetherTales — Studio Owner Admin</title>
+  <link rel="icon" type="image/webp" href="/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EDE3;
+      --ink: #1F1A14;
+      --muted: #6F6558;
+      --gold: #C5A46D;
+      --bronze: #7A5C38;
+      --border: #E5DDD0;
+      --danger: #9E3B33;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(31, 26, 20, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+      padding-bottom: 88px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Login View */
+    .login-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .login-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: block;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .login-card h1 {
+      margin: 0 0 4px;
+      font-size: 28px;
+      color: var(--ink);
+    }
+    .login-sub {
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Inputs & Buttons */
+    .field { text-align: left; margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+    .input-row { position: relative; display: flex; align-items: center; }
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus { border-color: var(--bronze); background: #FFF; }
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      color: var(--bronze);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--bronze);
+      color: #FFF;
+      width: 100%;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+    .btn-danger {
+      background: transparent;
+      border-color: #E7C9C6;
+      color: var(--danger);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .btn-sm { padding: 8px 12px; font-size: 13px; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #FFF;
+    }
+    .brand-title { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.1; }
+    .brand-tag { font-size: 11px; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* Main Container */
+    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* Filter Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--bronze);
+      border-color: var(--bronze);
+      color: #FFF;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: var(--surface-alt);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(31, 26, 20, 0.72);
+      color: #FFF;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bronze);
+      font-weight: 600;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .card-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 6px;
+    }
+    .card-actions .btn { flex: 1; padding: 8px; font-size: 12px; }
+
+    /* Category List */
+    .cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .cat-add-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .cat-item:last-child { border-bottom: none; }
+
+    /* Bottom Floating Action Button */
+    .fab-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      z-index: 25;
+    }
+    .fab-btn {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FAF7F2;
+      border: 1px solid var(--gold);
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(31, 26, 20, 0.25);
+      cursor: pointer;
+    }
+
+    /* Slide-up Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 26, 20, 0.48);
+      z-index: 40;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      padding: 20px 20px 32px;
+      animation: slideUp 0.22s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .sheet-head h2 { margin: 0; font-size: 24px; }
+
+    /* Photo Picker & 4:5 Previews */
+    .upload-box {
+      border: 1.5px dashed var(--gold);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preview-tile {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .preview-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(31, 26, 20, 0.8);
+      color: #FFF;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #FAF7F2;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 60;
+      display: none;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <img src="/logo.webp" alt="TogetherTales" class="login-logo" />
+      <h1 class="serif">TogetherTales</h1>
+      <p class="login-sub">Owner Studio Admin</p>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="pwInput">Admin Password</label>
+          <div class="input-row">
+            <input id="pwInput" type="password" autocomplete="current-password" placeholder="Enter password" required />
+            <button type="button" id="togglePw" class="toggle-pw">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Unlock Studio</button>
+      </form>
+      <p id="loginErr" style="color:var(--danger);font-size:13px;margin:12px 0 0;"></p>
+    </div>
+  </section>
+
+  <!-- ADMIN APP -->
+  <section id="appView" class="hidden">
+    <header>
+      <div class="header-inner">
+        <div class="brand">
+          <img src="/logo.webp" alt="TogetherTales" />
+          <div>
+            <div class="serif brand-title">TogetherTales</div>
+            <div class="brand-tag">Catalog Studio</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a href="https://togethertales.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none;">Live Site</a>
+          <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Lock</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="frames">Frames (<span id="frameCount">0</span>)</button>
+        <button type="button" class="tab" data-tab="categories">Categories (<span id="catCount">0</span>)</button>
+      </div>
+
+      <!-- FRAMES TAB -->
+      <div id="framesTab">
+        <div id="catPills" class="pills"></div>
+        <div id="framesGrid" class="grid"></div>
+        <div id="emptyFrames" class="empty-state hidden">
+          <p>No frames in this view yet.</p>
+          <button type="button" id="importDefaultBtn" class="btn btn-outline btn-sm">Import Existing Catalog</button>
+        </div>
+      </div>
+
+      <!-- CATEGORIES TAB -->
+      <div id="categoriesTab" class="hidden">
+        <div class="cat-card">
+          <div class="cat-add-row">
+            <input type="text" id="newCatInput" placeholder="New category name..." />
+            <button type="button" id="addCatBtn" class="btn btn-gold">Add</button>
+          </div>
+          <div id="catList"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="fab-bar">
+      <button type="button" id="openAddModalBtn" class="fab-btn">+ Add New Resin Frame</button>
+    </div>
+  </section>
+
+  <!-- ADD / EDIT FRAME MODAL -->
+  <div id="frameModal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="modalTitle" class="serif">Add Resin Frame</h2>
+        <button type="button" id="closeModalBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+
+      <form id="frameForm">
+        <input type="hidden" id="editFrameId" />
+
+        <div class="field">
+          <label>Photos (Auto-cropped 4:5)</label>
+          <div class="upload-box" id="uploadTrigger">
+            <strong style="color:var(--bronze);display:block;margin-bottom:4px;">Tap to Select Photos</strong>
+            <span style="font-size:12px;color:var(--muted);">Select 1 or more photos from your phone or Mac</span>
+            <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
+          </div>
+          <div id="photoPreviewStrip" class="preview-strip"></div>
+        </div>
+
+        <div class="field">
+          <label for="frameTitle">Frame Title</label>
+          <input type="text" id="frameTitle" placeholder="e.g., Royal Varmala Arch Frame" required />
+        </div>
+
+        <div class="field">
+          <label for="frameCategory">Category</label>
+          <select id="frameCategory" required></select>
+        </div>
+
+        <button type="submit" id="saveFrameBtn" class="btn btn-primary">Save & Publish Live</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CATEGORIES = [
+      "Varmala Preservation",
+      "Rose Frames",
+      "Newborn Milestones",
+      "Resin Wall Clocks",
+      "Nameplates",
+      "Keychains",
+      "Blood Resin",
+      "Silk Thread Bangles",
+      "Kunafa Chocolates"
+    ];
+
+    let token = sessionStorage.getItem('tt_admin_token') || '';
+    let catalog = [];
+    let categories = [...DEFAULT_CATEGORIES];
+    let activeFilter = 'All';
+    let currentPhotos = [];
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+    }
+
+    // Password Show/Hide
+    $('togglePw').addEventListener('click', () => {
+      const inp = $('pwInput');
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      $('togglePw').textContent = isPw ? 'Hide' : 'Show';
+    });
+
+    // API Helper
+    async function api(path, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+      const res = await fetch(path, { ...options, headers });
+      if (res.status === 401) {
+        sessionStorage.removeItem('tt_admin_token');
+        token = '';
+        showLogin();
+        throw new Error('Unauthorized');
+      }
+      return res;
+    }
+
+    // Auth
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('loginErr').textContent = '';
+      const pw = $('pwInput').value.trim();
+      if (!pw) return;
+      $('loginBtn').disabled = true;
+      $('loginBtn').textContent = 'Checking...';
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pw })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Wrong password');
+        token = data.token || pw;
+        sessionStorage.setItem('tt_admin_token', token);
+        $('pwInput').value = '';
+        await enterApp();
+      } catch (err) {
+        $('loginErr').textContent = err.message || 'Login failed';
+      } finally {
+        $('loginBtn').disabled = false;
+        $('loginBtn').textContent = 'Unlock Studio';
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('tt_admin_token');
+      token = '';
+      showLogin();
+    });
+
+    function showLogin() {
+      $('loginView').classList.remove('hidden');
+      $('appView').classList.add('hidden');
+    }
+
+    async function enterApp() {
+      $('loginView').classList.add('hidden');
+      $('appView').classList.remove('hidden');
+      await loadCatalog();
+    }
+
+    // Load Catalog & Derive Categories
+    async function loadCatalog() {
+      try {
+        const res = await api('/api/catalog');
+        const data = await res.json();
+        catalog = Array.isArray(data) ? data : (data.items || []);
+        const savedCats = Array.isArray(data.categories) ? data.categories : [];
+        const fromItems = catalog.map(i => i.category).filter(Boolean);
+        const merged = [...new Set([...savedCats, ...fromItems])];
+        categories = merged.length ? merged : [...DEFAULT_CATEGORIES];
+        renderAll();
+      } catch (e) {
+        if (e.message !== 'Unauthorized') showToast('Could not load catalog');
+      }
+    }
+
+    async function persistCatalog(successMsg) {
+      const res = await api('/api/catalog', {
+        method: 'POST',
+        body: JSON.stringify({ items: catalog, categories })
+      });
+      if (!res.ok) throw new Error('Save failed');
+      renderAll();
+      if (successMsg) showToast(successMsg);
+    }
+
+    // 4:5 Auto-Crop & Compress
+    function processImageTo4x5(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const targetRatio = 4 / 5;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            const srcRatio = sw / sh;
+            if (srcRatio > targetRatio) {
+              sw = sh * targetRatio;
+              sx = (img.width - sw) / 2;
+            } else {
+              sh = sw / targetRatio;
+              sy = (img.height - sh) / 2;
+            }
+            const outW = 900;
+            const outH = 1125;
+            const canvas = document.createElement('canvas');
+            canvas.width = outW;
+            canvas.height = outH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+            resolve(canvas.toDataURL('image/webp', 0.84));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Photo Upload Handlers
+    $('uploadTrigger').addEventListener('click', () => $('photoInput').click());
+    $('photoInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      showToast('Cropping to 4:5...');
+      for (const f of files) {
+        const dataUrl = await processImageTo4x5(f);
+        currentPhotos.push(dataUrl);
+      }
+      e.target.value = '';
+      renderPhotoPreviews();
+    });
+
+    function renderPhotoPreviews() {
+      const strip = $('photoPreviewStrip');
+      strip.innerHTML = '';
+      currentPhotos.forEach((src, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'preview-tile';
+        tile.innerHTML = `<img src="${src}" alt="Preview" /><button type="button" class="preview-remove" data-idx="${idx}">×</button>`;
+        tile.querySelector('button').addEventListener('click', () => {
+          currentPhotos.splice(idx, 1);
+          renderPhotoPreviews();
+        });
+        strip.appendChild(tile);
+      });
+    }
+
+    // Tabs
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        $('framesTab').classList.toggle('hidden', tab !== 'frames');
+        $('categoriesTab').classList.toggle('hidden', tab !== 'categories');
+      });
+    });
+
+    // Render UI
+    function renderAll() {
+      $('frameCount').textContent = catalog.length;
+      $('catCount').textContent = categories.length;
+      renderPills();
+      renderFrames();
+      renderCategories();
+      populateCategorySelect();
+    }
+
+    function renderPills() {
+      const wrap = $('catPills');
+      const list = ['All', ...categories];
+      wrap.innerHTML = '';
+      list.forEach(cat => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (activeFilter === cat ? ' active' : '');
+        b.textContent = cat;
+        b.addEventListener('click', () => {
+          activeFilter = cat;
+          renderPills();
+          renderFrames();
+        });
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderFrames() {
+      const grid = $('framesGrid');
+      const filtered = activeFilter === 'All'
+        ? catalog
+        : catalog.filter(item => item.category === activeFilter);
+
+      grid.innerHTML = '';
+      $('emptyFrames').classList.toggle('hidden', filtered.length > 0);
+
+      filtered.forEach(item => {
+        const photos = item.photos || (item.image ? [item.image] : []);
+        const cover = photos[0] || '/logo.webp';
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${cover}" alt="${escapeHtml(item.title)}" loading="lazy" />
+            ${photos.length > 1 ? `<span class="photo-badge">${photos.length} photos</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${escapeHtml(item.category || 'Uncategorized')}</div>
+            <h3 class="card-title">${escapeHtml(item.title)}</h3>
+            <div class="card-actions">
+              <button type="button" class="btn btn-outline edit-btn">Edit</button>
+              <button type="button" class="btn btn-danger del-btn">Delete</button>
+            </div>
+          </div>
+        `;
+        card.querySelector('.edit-btn').addEventListener('click', () => openEditModal(item));
+        card.querySelector('.del-btn').addEventListener('click', () => deleteFrame(item.id));
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCategories() {
+      const list = $('catList');
+      list.innerHTML = '';
+      categories.forEach((cat, idx) => {
+        const row = document.createElement('div');
+        row.className = 'cat-item';
+        row.innerHTML = `
+          <span style="font-weight:500;">${escapeHtml(cat)}</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm rename-btn">Rename</button>
+            <button type="button" class="btn btn-danger remove-btn">Delete</button>
+          </div>
+        `;
+        row.querySelector('.rename-btn').addEventListener('click', async () => {
+          const next = prompt('Rename category:', cat);
+          if (!next || !next.trim() || next.trim() === cat) return;
+          const clean = next.trim();
+          categories[idx] = clean;
+          catalog.forEach(item => { if (item.category === cat) item.category = clean; });
+          if (activeFilter === cat) activeFilter = clean;
+          await persistCatalog('Category renamed');
+        });
+        row.querySelector('.remove-btn').addEventListener('click', async () => {
+          if (!confirm(`Delete category "${cat}"?`)) return;
+          categories.splice(idx, 1);
+          if (activeFilter === cat) activeFilter = 'All';
+          await persistCatalog('Category deleted');
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function populateCategorySelect(selected) {
+      const sel = $('frameCategory');
+      sel.innerHTML = '';
+      categories.forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        if (cat === selected) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    // Add Category
+    $('addCatBtn').addEventListener('click', async () => {
+      const val = $('newCatInput').value.trim();
+      if (!val) return;
+      if (!categories.includes(val)) {
+        categories.push(val);
+        $('newCatInput').value = '';
+        await persistCatalog('Category added');
+      }
+    });
+
+    // Modal Open / Close
+    $('openAddModalBtn').addEventListener('click', () => {
+      $('modalTitle').textContent = 'Add Resin Frame';
+      $('editFrameId').value = '';
+      $('frameTitle').value = '';
+      currentPhotos = [];
+      renderPhotoPreviews();
+      populateCategorySelect(activeFilter !== 'All' ? activeFilter : categories[0]);
+      $('frameModal').classList.add('open');
+    });
+
+    function openEditModal(item) {
+      $('modalTitle').textContent = 'Edit Resin Frame';
+      $('editFrameId').value = item.id;
+      $('frameTitle').value = item.title || '';
+      currentPhotos = [...(item.photos || (item.image ? [item.image] : []))];
+      renderPhotoPreviews();
+      populateCategorySelect(item.category);
+      $('frameModal').classList.add('open');
+    }
+
+    $('closeModalBtn').addEventListener('click', () => $('frameModal').classList.remove('open'));
+    $('frameModal').addEventListener('click', (e) => {
+      if (e.target === $('frameModal')) $('frameModal').classList.remove('open');
+    });
+
+    // Save Frame (Instant Live)
+    $('frameForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentPhotos.length) {
+        showToast('Please select at least 1 photo');
+        return;
+      }
+      const btn = $('saveFrameBtn');
+      btn.disabled = true;
+      btn.textContent = 'Publishing Live...';
+      try {
+        const id = $('editFrameId').value || ('frame_' + Date.now());
+        const title = $('frameTitle').value.trim();
+        const category = $('frameCategory').value;
+        const entry = {
+          id,
+          title,
+          category,
+          photos: currentPhotos,
+          image: currentPhotos[0],
+          hidden: false,
+          updatedAt: new Date().toISOString()
+        };
+
+        const existingIdx = catalog.findIndex(i => i.id === id);
+        if (existingIdx >= 0) {
+          catalog[existingIdx] = { ...catalog[existingIdx], ...entry };
+        } else {
+          catalog.unshift(entry);
+        }
+
+        await persistCatalog('Live on TogetherTales.in');
+        $('frameModal').classList.remove('open');
+      } catch (err) {
+        showToast('Save failed — try again');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save & Publish Live';
+      }
+    });
+
+    // Delete Frame
+    async function deleteFrame(id) {
+      if (!confirm('Remove this frame from TogetherTales.in?')) return;
+      catalog = catalog.filter(i => i.id !== id);
+      await persistCatalog('Frame removed');
+    }
+
+    // Import existing seed if empty
+    $('importDefaultBtn').addEventListener('click', async () => {
+      try {
+        const res = await api('/api/import', { method: 'POST' });
+        if (res.ok) {
+          await loadCatalog();
+          showToast('Catalog imported');
+        }
+      } catch {
+        showToast('Add your first frame using the button below');
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    if (token) enterApp();
+  </script>
+</body>
+</html>
