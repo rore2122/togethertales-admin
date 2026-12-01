@@ -19,8 +19,9 @@
       --bronze: #7A5C38;
       --border: #E5DDD0;
       --danger: #9E3B33;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(31, 26, 20, 0.06);
+      --ok: #2E6F40;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(31, 26, 20, 0.06);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -31,7 +32,8 @@
       color: var(--ink);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.45;
-      padding-bottom: 88px;
+      padding-bottom: 104px;
+      -webkit-overflow-scrolling: touch;
     }
 
     h1, h2, h3, .serif {
@@ -39,49 +41,54 @@
       letter-spacing: 0.01em;
     }
 
-    /* Login View */
+    /* Login */
     .login-wrap {
       min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      background: radial-gradient(circle at top, #FFFDF9 0%, var(--bg) 70%);
     }
     .login-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 36px 28px;
       text-align: center;
       box-shadow: var(--shadow);
+      animation: fadeRise 0.3s ease-out;
     }
     .login-logo {
-      width: 72px;
-      height: 72px;
+      width: 78px;
+      height: 78px;
       object-fit: contain;
       border-radius: 50%;
-      margin: 0 auto 16px;
+      margin: 0 auto 14px;
       display: block;
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold);
       background: var(--bg);
+      padding: 4px;
     }
-    .login-card h1 {
-      margin: 0 0 4px;
-      font-size: 28px;
-      color: var(--ink);
-    }
+    .login-card h1 { margin: 0 0 4px; font-size: 30px; }
     .login-sub {
       margin: 0 0 24px;
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--bronze);
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
+      font-weight: 600;
     }
 
-    /* Inputs & Buttons */
-    .field { text-align: left; margin-bottom: 16px; }
+    @keyframes fadeRise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fields & Buttons */
+    .field { text-align: left; margin-bottom: 15px; }
     .field label {
       display: block;
       font-size: 11px;
@@ -92,19 +99,23 @@
       margin-bottom: 6px;
     }
     .input-row { position: relative; display: flex; align-items: center; }
-    input[type="text"], input[type="password"], select {
+    input[type="text"], input[type="password"], input[type="search"], select, textarea {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-size: 16px;
       font-family: inherit;
       color: var(--ink);
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 11px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background 0.2s;
     }
-    input:focus, select:focus { border-color: var(--bronze); background: #FFF; }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--bronze);
+      background: #FFFFFF;
+    }
     .toggle-pw {
       position: absolute;
       right: 12px;
@@ -120,85 +131,104 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 10px;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: 11px;
       border: 1px solid transparent;
       font-family: inherit;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s;
+      transition: transform 0.12s ease, opacity 0.2s, background 0.2s;
+      text-decoration: none;
     }
     .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--bronze);
-      color: #FFF;
-      width: 100%;
-    }
-    .btn-gold {
-      background: var(--gold);
-      color: var(--ink);
-    }
-    .btn-outline {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--ink);
-    }
+    .btn-primary { background: var(--bronze); color: #FFF; width: 100%; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
     .btn-danger {
       background: transparent;
       border-color: #E7C9C6;
       color: var(--danger);
-      padding: 8px 12px;
-      font-size: 13px;
     }
-    .btn-sm { padding: 8px 12px; font-size: 13px; }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 9px; }
 
-    /* Header */
+    /* Sticky Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 25;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 11px 16px;
     }
     .header-inner {
-      max-width: 760px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand img {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: contain;
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold);
       background: #FFF;
+      padding: 2px;
+      flex-shrink: 0;
     }
     .brand-title { font-size: 21px; font-weight: 700; margin: 0; line-height: 1.1; }
-    .brand-tag { font-size: 11px; color: var(--bronze); text-transform: uppercase; letter-spacing: 0.1em; }
+    .brand-tag {
+      font-size: 10px;
+      color: var(--bronze);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .header-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    /* Main Container */
-    main { max-width: 760px; margin: 0 auto; padding: 16px; }
+    main { max-width: 920px; margin: 0 auto; padding: 16px; }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-val { font-size: 18px; font-weight: 700; color: var(--ink); }
+    .stat-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
 
     /* Tabs */
     .tabs {
       display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 14px;
       background: var(--surface-alt);
       padding: 4px;
       border-radius: 12px;
     }
     .tab {
       flex: 1;
-      padding: 10px;
+      padding: 10px 8px;
       border: none;
       background: transparent;
       border-radius: 9px;
@@ -213,14 +243,16 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
 
-    /* Filter Pills */
+    /* Search & Filter Pills */
+    .search-row { margin-bottom: 10px; }
     .pills {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 14px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
@@ -240,13 +272,27 @@
       color: #FFF;
     }
 
-    /* Grid */
+    /* Bulk Selection Bar */
+    .bulk-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Catalog Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    @media (min-width: 600px) {
+    @media (min-width: 640px) {
       .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
     }
     .card {
@@ -257,7 +303,9 @@
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      animation: fadeRise 0.25s ease-out both;
     }
+    .card.is-hidden { opacity: 0.65; border-style: dashed; }
     .card-img-wrap {
       position: relative;
       aspect-ratio: 4 / 5;
@@ -269,15 +317,37 @@
       object-fit: cover;
       display: block;
     }
-    .photo-badge {
+    .badge-top-right {
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(31, 26, 20, 0.72);
+      background: rgba(31, 26, 20, 0.76);
       color: #FFF;
       font-size: 11px;
       padding: 3px 8px;
       border-radius: 999px;
+    }
+    .badge-hidden {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--ink);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .select-check {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      accent-color: var(--bronze);
+      cursor: pointer;
     }
     .card-body {
       padding: 12px;
@@ -287,11 +357,11 @@
       flex: 1;
     }
     .card-cat {
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--bronze);
-      font-weight: 600;
+      font-weight: 700;
     }
     .card-title {
       font-size: 15px;
@@ -301,20 +371,21 @@
     }
     .card-actions {
       margin-top: auto;
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
-    .card-actions .btn { flex: 1; padding: 8px; font-size: 12px; }
 
-    /* Category List */
-    .cat-card {
+    /* Categories & Backup Cards */
+    .panel-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
-    .cat-add-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .cat-add-row { display: flex; gap: 8px; margin-bottom: 14px; }
     .cat-item {
       display: flex;
       align-items: center;
@@ -325,35 +396,49 @@
     }
     .cat-item:last-child { border-bottom: none; }
 
-    /* Bottom Floating Action Button */
-    .fab-bar {
+    /* Mobile Floating Bottom Bar */
+    .bottom-dock {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 420px;
-      z-index: 25;
-    }
-    .fab-btn {
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 999px;
+      width: calc(100% - 24px);
+      max-width: 480px;
       background: var(--ink);
-      color: #FAF7F2;
       border: 1px solid var(--gold);
-      font-size: 15px;
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 6px;
+      z-index: 30;
+      box-shadow: 0 14px 30px rgba(31, 26, 20, 0.28);
+    }
+    .dock-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 12px;
+      font-size: 13px;
       font-weight: 600;
-      box-shadow: 0 12px 28px rgba(31, 26, 20, 0.25);
       cursor: pointer;
+      background: transparent;
+      color: #FAF7F2;
+    }
+    .dock-btn.primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .dock-btn.active {
+      background: var(--bronze);
+      color: #FFF;
     }
 
-    /* Slide-up Sheet Modal */
+    /* Slide-Up Sheet */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 26, 20, 0.48);
-      z-index: 40;
+      background: rgba(31, 26, 20, 0.52);
+      z-index: 45;
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -361,17 +446,18 @@
     .modal-backdrop.open { display: flex; }
     .sheet {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       max-height: 92dvh;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: var(--surface);
       border-top-left-radius: 22px;
       border-top-right-radius: 22px;
-      padding: 20px 20px 32px;
+      padding: 20px 20px 34px;
       animation: slideUp 0.22s ease-out;
     }
     @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0; }
+      from { transform: translateY(28px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-head {
@@ -380,23 +466,25 @@
       justify-content: space-between;
       margin-bottom: 16px;
     }
-    .sheet-head h2 { margin: 0; font-size: 24px; }
+    .sheet-head h2 { margin: 0; font-size: 25px; }
 
-    /* Photo Picker & 4:5 Previews */
+    /* Photo Dropzone & Previews */
     .upload-box {
       border: 1.5px dashed var(--gold);
       background: var(--bg);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px;
       text-align: center;
       cursor: pointer;
       margin-bottom: 12px;
+      transition: background 0.15s;
     }
+    .upload-box.dragover { background: var(--surface-alt); }
     .preview-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .preview-tile {
       position: relative;
@@ -405,7 +493,21 @@
       overflow: hidden;
       border: 1px solid var(--border);
     }
-    .preview-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-tile.is-cover { border: 2px solid var(--bronze); }
+    .preview-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-tag {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      background: rgba(31, 26, 20, 0.82);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
     .preview-remove {
       position: absolute;
       top: 4px;
@@ -414,13 +516,13 @@
       height: 24px;
       border-radius: 50%;
       border: none;
-      background: rgba(31, 26, 20, 0.8);
+      background: rgba(31, 26, 20, 0.82);
       color: #FFF;
       font-size: 14px;
       cursor: pointer;
     }
 
-    /* Toast */
+    /* Toast & Undo Banner */
     .toast {
       position: fixed;
       top: 16px;
@@ -429,15 +531,30 @@
       background: var(--ink);
       color: #FAF7F2;
       border: 1px solid var(--gold);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       z-index: 60;
       display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      box-shadow: var(--shadow);
     }
+    .undo-btn {
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .empty-state {
       text-align: center;
-      padding: 40px 16px;
+      padding: 44px 16px;
       color: var(--muted);
     }
     .hidden { display: none !important; }
@@ -445,12 +562,15 @@
 </head>
 <body>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast">
+    <span id="toastText"></span>
+    <button type="button" id="toastUndoBtn" class="undo-btn hidden">Undo</button>
+  </div>
 
-  <!-- LOGIN SCREEN -->
+  <!-- LOGIN VIEW -->
   <section id="loginView" class="login-wrap">
     <div class="login-card">
-      <img src="/logo.webp" alt="TogetherTales" class="login-logo" />
+      <img src="/logo.webp" alt="TogetherTales Logo" class="login-logo" />
       <h1 class="serif">TogetherTales</h1>
       <p class="login-sub">Owner Studio Admin</p>
 
@@ -468,43 +588,74 @@
     </div>
   </section>
 
-  <!-- ADMIN APP -->
+  <!-- ADMIN APP VIEW -->
   <section id="appView" class="hidden">
     <header>
       <div class="header-inner">
         <div class="brand">
-          <img src="/logo.webp" alt="TogetherTales" />
+          <img src="/logo.webp" alt="TogetherTales Logo" />
           <div>
             <div class="serif brand-title">TogetherTales</div>
-            <div class="brand-tag">Catalog Studio</div>
+            <div class="brand-tag">Studio Catalog</div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <a href="https://togethertales.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="text-decoration:none;">Live Site</a>
+        <div class="header-actions">
+          <a href="https://togethertales.in" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Live Site</a>
           <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Lock</button>
         </div>
       </div>
     </header>
 
     <main>
-      <div class="tabs">
-        <button type="button" class="tab active" data-tab="frames">Frames (<span id="frameCount">0</span>)</button>
-        <button type="button" class="tab" data-tab="categories">Categories (<span id="catCount">0</span>)</button>
+      <div class="stats">
+        <div class="stat-box">
+          <div id="statTotal" class="stat-val">0</div>
+          <div class="stat-lbl">Frames</div>
+        </div>
+        <div class="stat-box">
+          <div id="statLive" class="stat-val">0</div>
+          <div class="stat-lbl">Live</div>
+        </div>
+        <div class="stat-box">
+          <div id="statHidden" class="stat-val">0</div>
+          <div class="stat-lbl">Hidden</div>
+        </div>
+        <div class="stat-box">
+          <div id="statPhotos" class="stat-val">0</div>
+          <div class="stat-lbl">Photos</div>
+        </div>
       </div>
 
-      <!-- FRAMES TAB -->
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="frames">Catalog</button>
+        <button type="button" class="tab" data-tab="categories">Categories</button>
+        <button type="button" class="tab" data-tab="backup">Backup</button>
+      </div>
+
+      <!-- CATALOG TAB -->
       <div id="framesTab">
+        <div class="search-row">
+          <input type="search" id="searchInput" placeholder="Search frame title or category..." />
+        </div>
         <div id="catPills" class="pills"></div>
+
+        <div id="bulkBar" class="bulk-bar hidden">
+          <span style="font-size:13px;font-weight:600;"><span id="selectedCount">0</span> selected</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="bulkHideBtn" class="btn btn-outline btn-sm">Toggle Hide</button>
+            <button type="button" id="bulkDeleteBtn" class="btn btn-danger btn-sm">Delete</button>
+          </div>
+        </div>
+
         <div id="framesGrid" class="grid"></div>
         <div id="emptyFrames" class="empty-state hidden">
-          <p>No frames in this view yet.</p>
-          <button type="button" id="importDefaultBtn" class="btn btn-outline btn-sm">Import Existing Catalog</button>
+          <p>No resin frames match this view.</p>
         </div>
       </div>
 
       <!-- CATEGORIES TAB -->
       <div id="categoriesTab" class="hidden">
-        <div class="cat-card">
+        <div class="panel-card">
           <div class="cat-add-row">
             <input type="text" id="newCatInput" placeholder="New category name..." />
             <button type="button" id="addCatBtn" class="btn btn-gold">Add</button>
@@ -512,10 +663,26 @@
           <div id="catList"></div>
         </div>
       </div>
+
+      <!-- BACKUP TAB -->
+      <div id="backupTab" class="hidden">
+        <div class="panel-card">
+          <h3 class="serif" style="margin:0 0 6px;font-size:22px;">Catalog JSON Backup</h3>
+          <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Export a backup file of your catalog or restore from a JSON backup.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="exportJsonBtn" class="btn btn-gold btn-sm">Download Backup JSON</button>
+            <button type="button" id="importJsonTrigger" class="btn btn-outline btn-sm">Restore JSON</button>
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+      </div>
     </main>
 
-    <div class="fab-bar">
-      <button type="button" id="openAddModalBtn" class="fab-btn">+ Add New Resin Frame</button>
+    <!-- MOBILE FLOATING BOTTOM BAR -->
+    <div class="bottom-dock">
+      <button type="button" id="dockAddBtn" class="dock-btn primary">+ Add Frame</button>
+      <button type="button" id="dockBulkBtn" class="dock-btn">Bulk Photos</button>
+      <button type="button" id="dockSelectBtn" class="dock-btn">Select</button>
     </div>
   </section>
 
@@ -531,10 +698,10 @@
         <input type="hidden" id="editFrameId" />
 
         <div class="field">
-          <label>Photos (Auto-cropped 4:5)</label>
-          <div class="upload-box" id="uploadTrigger">
-            <strong style="color:var(--bronze);display:block;margin-bottom:4px;">Tap to Select Photos</strong>
-            <span style="font-size:12px;color:var(--muted);">Select 1 or more photos from your phone or Mac</span>
+          <label>Photos (Auto-cropped 4:5 · First = Cover)</label>
+          <div class="upload-box" id="uploadBox">
+            <strong style="color:var(--bronze);display:block;margin-bottom:4px;">Tap or Drag Photos Here</strong>
+            <span style="font-size:12px;color:var(--muted);">Auto-cropped to 4:5 and compressed for fast loading</span>
             <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
           </div>
           <div id="photoPreviewStrip" class="preview-strip"></div>
@@ -542,7 +709,7 @@
 
         <div class="field">
           <label for="frameTitle">Frame Title</label>
-          <input type="text" id="frameTitle" placeholder="e.g., Royal Varmala Arch Frame" required />
+          <input type="text" id="frameTitle" placeholder="e.g., Timeless Legacy Memorial Resin Frame" required />
         </div>
 
         <div class="field">
@@ -552,6 +719,27 @@
 
         <button type="submit" id="saveFrameBtn" class="btn btn-primary">Save & Publish Live</button>
       </form>
+    </div>
+  </div>
+
+  <!-- BULK PHOTO UPLOAD MODAL -->
+  <div id="bulkModal" class="modal-backdrop">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="serif">Bulk Photo Upload</h2>
+        <button type="button" id="closeBulkBtn" class="btn btn-outline btn-sm">Close</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">Each photo creates a new frame entry in the selected category (4:5 auto-cropped).</p>
+      <div class="field">
+        <label for="bulkCategory">Category for All Uploaded Photos</label>
+        <select id="bulkCategory"></select>
+      </div>
+      <div class="upload-box" id="bulkUploadBox">
+        <strong style="color:var(--bronze);display:block;margin-bottom:4px;">Select Multiple Photos</strong>
+        <span style="font-size:12px;color:var(--muted);">Choose from gallery or folder</span>
+        <input type="file" id="bulkPhotoInput" accept="image/*" multiple class="hidden" />
+      </div>
+      <div id="bulkStatus" style="font-size:13px;color:var(--bronze);font-weight:600;"></div>
     </div>
   </div>
 
@@ -565,26 +753,41 @@
       "Keychains",
       "Blood Resin",
       "Silk Thread Bangles",
-      "Kunafa Chocolates"
+      "Kunafa Chocolates",
+      "Memorial Keepsake"
     ];
 
-    let token = sessionStorage.getItem('tt_admin_token') || '';
-    let catalog = [];
+    let products = [];
     let categories = [...DEFAULT_CATEGORIES];
     let activeFilter = 'All';
+    let searchQuery = '';
+    let selectMode = false;
+    let selectedIds = new Set();
     let currentPhotos = [];
+    let lastDeletedSnapshot = null;
 
     const $ = (id) => document.getElementById(id);
 
-    function showToast(msg) {
+    function showToast(msg, allowUndo = false) {
       const t = $('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
+      $('toastText').textContent = msg;
+      $('toastUndoBtn').classList.toggle('hidden', !allowUndo);
+      t.style.display = 'flex';
       clearTimeout(t._timer);
-      t._timer = setTimeout(() => { t.style.display = 'none'; }, 2800);
+      t._timer = setTimeout(() => {
+        t.style.display = 'none';
+        if (!allowUndo) lastDeletedSnapshot = null;
+      }, allowUndo ? 7000 : 3000);
     }
 
-    // Password Show/Hide
+    $('toastUndoBtn').addEventListener('click', async () => {
+      if (!lastDeletedSnapshot) return;
+      products = lastDeletedSnapshot;
+      lastDeletedSnapshot = null;
+      $('toast').style.display = 'none';
+      await saveProductsArray('Restored deleted frame');
+    });
+
     $('togglePw').addEventListener('click', () => {
       const inp = $('pwInput');
       const isPw = inp.type === 'password';
@@ -592,38 +795,31 @@
       $('togglePw').textContent = isPw ? 'Hide' : 'Show';
     });
 
-    // API Helper
     async function api(path, options = {}) {
-      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
-      if (token) headers['Authorization'] = `Bearer ${token}`;
-      const res = await fetch(path, { ...options, headers });
+      const res = await fetch(path, { credentials: 'same-origin', ...options });
       if (res.status === 401) {
-        sessionStorage.removeItem('tt_admin_token');
-        token = '';
         showLogin();
-        throw new Error('Unauthorized');
+        throw new Error('Login required');
       }
       return res;
     }
 
-    // Auth
     $('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       $('loginErr').textContent = '';
-      const pw = $('pwInput').value.trim();
+      const pw = $('pwInput').value;
       if (!pw) return;
       $('loginBtn').disabled = true;
       $('loginBtn').textContent = 'Checking...';
       try {
         const res = await fetch('/api/login', {
           method: 'POST',
+          credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ password: pw })
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || 'Wrong password');
-        token = data.token || pw;
-        sessionStorage.setItem('tt_admin_token', token);
         $('pwInput').value = '';
         await enterApp();
       } catch (err) {
@@ -634,9 +830,8 @@
       }
     });
 
-    $('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem('tt_admin_token');
-      token = '';
+    $('logoutBtn').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
       showLogin();
     });
 
@@ -645,39 +840,52 @@
       $('appView').classList.add('hidden');
     }
 
+    async function checkSessionAndLoad() {
+      try {
+        const meRes = await fetch('/api/me', { credentials: 'same-origin' });
+        const me = await meRes.json().catch(() => ({}));
+        if (me.ok) {
+          await enterApp();
+          return;
+        }
+      } catch {}
+      showLogin();
+    }
+
     async function enterApp() {
       $('loginView').classList.add('hidden');
       $('appView').classList.remove('hidden');
-      await loadCatalog();
+      await loadProducts();
     }
 
-    // Load Catalog & Derive Categories
-    async function loadCatalog() {
+    async function loadProducts() {
       try {
-        const res = await api('/api/catalog');
+        const res = await api('/api/products?all=1');
         const data = await res.json();
-        catalog = Array.isArray(data) ? data : (data.items || []);
-        const savedCats = Array.isArray(data.categories) ? data.categories : [];
-        const fromItems = catalog.map(i => i.category).filter(Boolean);
-        const merged = [...new Set([...savedCats, ...fromItems])];
-        categories = merged.length ? merged : [...DEFAULT_CATEGORIES];
+        products = Array.isArray(data) ? data : [];
+        const fromItems = products.map(p => p.category).filter(Boolean);
+        categories = [...new Set([...categories, ...fromItems])];
         renderAll();
-      } catch (e) {
-        if (e.message !== 'Unauthorized') showToast('Could not load catalog');
+      } catch (err) {
+        if (err.message !== 'Login required') showToast('Could not load catalog');
       }
     }
 
-    async function persistCatalog(successMsg) {
-      const res = await api('/api/catalog', {
-        method: 'POST',
-        body: JSON.stringify({ items: catalog, categories })
+    async function saveProductsArray(successMsg) {
+      const res = await api('/api/products', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(products)
       });
-      if (!res.ok) throw new Error('Save failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || 'Save failed');
+      }
       renderAll();
       if (successMsg) showToast(successMsg);
     }
 
-    // 4:5 Auto-Crop & Compress
+    // 4:5 Auto-Crop & Compress to WebP
     function processImageTo4x5(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -701,7 +909,11 @@
             canvas.height = outH;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
-            resolve(canvas.toDataURL('image/webp', 0.84));
+            const preview = canvas.toDataURL('image/webp', 0.85);
+            canvas.toBlob((blob) => {
+              if (!blob) return reject(new Error('Image compression failed'));
+              resolve({ preview, blob });
+            }, 'image/webp', 0.85);
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -711,28 +923,58 @@
       });
     }
 
-    // Photo Upload Handlers
-    $('uploadTrigger').addEventListener('click', () => $('photoInput').click());
-    $('photoInput').addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
+    async function uploadBlobToMedia(blob) {
+      const res = await api('/api/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': blob.type || 'image/webp' },
+        body: blob
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || 'Photo upload failed');
+      return data.url;
+    }
+
+    async function addFilesToCurrentPhotos(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
       if (!files.length) return;
       showToast('Cropping to 4:5...');
       for (const f of files) {
-        const dataUrl = await processImageTo4x5(f);
-        currentPhotos.push(dataUrl);
+        const processed = await processImageTo4x5(f);
+        currentPhotos.push(processed);
       }
-      e.target.value = '';
       renderPhotoPreviews();
+    }
+
+    $('uploadBox').addEventListener('click', () => $('photoInput').click());
+    $('photoInput').addEventListener('change', (e) => {
+      addFilesToCurrentPhotos(e.target.files).finally(() => { e.target.value = ''; });
+    });
+    $('uploadBox').addEventListener('dragover', (e) => { e.preventDefault(); $('uploadBox').classList.add('dragover'); });
+    $('uploadBox').addEventListener('dragleave', () => $('uploadBox').classList.remove('dragover'));
+    $('uploadBox').addEventListener('drop', (e) => {
+      e.preventDefault();
+      $('uploadBox').classList.remove('dragover');
+      addFilesToCurrentPhotos(e.dataTransfer.files);
     });
 
     function renderPhotoPreviews() {
       const strip = $('photoPreviewStrip');
       strip.innerHTML = '';
-      currentPhotos.forEach((src, idx) => {
+      currentPhotos.forEach((p, idx) => {
         const tile = document.createElement('div');
-        tile.className = 'preview-tile';
-        tile.innerHTML = `<img src="${src}" alt="Preview" /><button type="button" class="preview-remove" data-idx="${idx}">×</button>`;
-        tile.querySelector('button').addEventListener('click', () => {
+        tile.className = 'preview-tile' + (idx === 0 ? ' is-cover' : '');
+        tile.innerHTML = `
+          <img src="${escapeAttr(p.preview || p.url)}" alt="Preview" />
+          <button type="button" class="cover-tag">${idx === 0 ? 'COVER' : 'Set Cover'}</button>
+          <button type="button" class="preview-remove">×</button>
+        `;
+        tile.querySelector('.cover-tag').addEventListener('click', () => {
+          if (idx === 0) return;
+          const [picked] = currentPhotos.splice(idx, 1);
+          currentPhotos.unshift(picked);
+          renderPhotoPreviews();
+        });
+        tile.querySelector('.preview-remove').addEventListener('click', () => {
           currentPhotos.splice(idx, 1);
           renderPhotoPreviews();
         });
@@ -748,17 +990,35 @@
         const tab = btn.dataset.tab;
         $('framesTab').classList.toggle('hidden', tab !== 'frames');
         $('categoriesTab').classList.toggle('hidden', tab !== 'categories');
+        $('backupTab').classList.toggle('hidden', tab !== 'backup');
       });
     });
 
-    // Render UI
+    function getItemImages(item) {
+      if (Array.isArray(item.images) && item.images.length) return item.images;
+      if (Array.isArray(item.photos) && item.photos.length) return item.photos;
+      if (item.image) return [item.image];
+      return [];
+    }
+
+    function renderStats() {
+      const total = products.length;
+      const hidden = products.filter(p => !!p.hidden).length;
+      const live = total - hidden;
+      const photos = products.reduce((sum, p) => sum + getItemImages(p).length, 0);
+      $('statTotal').textContent = total;
+      $('statLive').textContent = live;
+      $('statHidden').textContent = hidden;
+      $('statPhotos').textContent = photos;
+    }
+
     function renderAll() {
-      $('frameCount').textContent = catalog.length;
-      $('catCount').textContent = categories.length;
+      renderStats();
       renderPills();
       renderFrames();
       renderCategories();
-      populateCategorySelect();
+      populateCategorySelects();
+      updateBulkBar();
     }
 
     function renderPills() {
@@ -779,40 +1039,119 @@
       });
     }
 
+    $('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderFrames();
+    });
+
     function renderFrames() {
       const grid = $('framesGrid');
-      const filtered = activeFilter === 'All'
-        ? catalog
-        : catalog.filter(item => item.category === activeFilter);
+      const filtered = products.filter(item => {
+        const matchCat = activeFilter === 'All' || item.category === activeFilter;
+        const matchSearch = !searchQuery
+          || (item.title || '').toLowerCase().includes(searchQuery)
+          || (item.category || '').toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
 
       grid.innerHTML = '';
       $('emptyFrames').classList.toggle('hidden', filtered.length > 0);
 
       filtered.forEach(item => {
-        const photos = item.photos || (item.image ? [item.image] : []);
-        const cover = photos[0] || '/logo.webp';
+        const imgs = getItemImages(item);
+        const cover = imgs[0] || '/logo.webp';
+        const isHidden = !!item.hidden;
         const card = document.createElement('div');
-        card.className = 'card';
+        card.className = 'card' + (isHidden ? ' is-hidden' : '');
         card.innerHTML = `
           <div class="card-img-wrap">
-            <img src="${cover}" alt="${escapeHtml(item.title)}" loading="lazy" />
-            ${photos.length > 1 ? `<span class="photo-badge">${photos.length} photos</span>` : ''}
+            <img src="${escapeAttr(cover)}" alt="${escapeAttr(item.title)}" loading="lazy" />
+            ${isHidden ? '<span class="badge-hidden">Hidden</span>' : ''}
+            ${imgs.length > 1 ? `<span class="badge-top-right">${imgs.length} photos</span>` : ''}
+            ${selectMode ? `<input type="checkbox" class="select-check" ${selectedIds.has(item.id) ? 'checked' : ''} />` : ''}
           </div>
           <div class="card-body">
             <div class="card-cat">${escapeHtml(item.category || 'Uncategorized')}</div>
             <h3 class="card-title">${escapeHtml(item.title)}</h3>
             <div class="card-actions">
-              <button type="button" class="btn btn-outline edit-btn">Edit</button>
-              <button type="button" class="btn btn-danger del-btn">Delete</button>
+              <button type="button" class="btn btn-outline btn-sm edit-btn">Edit</button>
+              <button type="button" class="btn btn-outline btn-sm hide-btn">${isHidden ? 'Show' : 'Hide'}</button>
+              <button type="button" class="btn btn-outline btn-sm dup-btn">Copy</button>
+              <button type="button" class="btn btn-danger btn-sm del-btn">Delete</button>
             </div>
           </div>
         `;
+        if (selectMode) {
+          card.querySelector('.select-check').addEventListener('change', (e) => {
+            if (e.target.checked) selectedIds.add(item.id);
+            else selectedIds.delete(item.id);
+            updateBulkBar();
+          });
+        }
         card.querySelector('.edit-btn').addEventListener('click', () => openEditModal(item));
+        card.querySelector('.hide-btn').addEventListener('click', () => toggleHideFrame(item.id));
+        card.querySelector('.dup-btn').addEventListener('click', () => duplicateFrame(item));
         card.querySelector('.del-btn').addEventListener('click', () => deleteFrame(item.id));
         grid.appendChild(card);
       });
     }
 
+    async function toggleHideFrame(id) {
+      const idx = products.findIndex(p => p.id === id);
+      if (idx < 0) return;
+      products[idx] = { ...products[idx], hidden: !products[idx].hidden };
+      await saveProductsArray(products[idx].hidden ? 'Frame hidden' : 'Frame live');
+    }
+
+    async function duplicateFrame(item) {
+      const copy = {
+        ...item,
+        id: 'frame_' + Date.now(),
+        title: (item.title || 'Frame') + ' (Copy)',
+        updatedAt: new Date().toISOString()
+      };
+      products.unshift(copy);
+      await saveProductsArray('Frame duplicated');
+    }
+
+    async function deleteFrame(id) {
+      lastDeletedSnapshot = [...products];
+      products = products.filter(p => p.id !== id);
+      await saveProductsArray('Frame deleted', true);
+    }
+
+    // Selection & Bulk Actions
+    $('dockSelectBtn').addEventListener('click', () => {
+      selectMode = !selectMode;
+      if (!selectMode) selectedIds.clear();
+      $('dockSelectBtn').classList.toggle('active', selectMode);
+      updateBulkBar();
+      renderFrames();
+    });
+
+    function updateBulkBar() {
+      $('bulkBar').classList.toggle('hidden', !selectMode || selectedIds.size === 0);
+      $('selectedCount').textContent = selectedIds.size;
+    }
+
+    $('bulkHideBtn').addEventListener('click', async () => {
+      if (!selectedIds.size) return;
+      products = products.map(p => selectedIds.has(p.id) ? { ...p, hidden: !p.hidden } : p);
+      selectedIds.clear();
+      updateBulkBar();
+      await saveProductsArray('Updated selected frames');
+    });
+
+    $('bulkDeleteBtn').addEventListener('click', async () => {
+      if (!selectedIds.size) return;
+      lastDeletedSnapshot = [...products];
+      products = products.filter(p => !selectedIds.has(p.id));
+      selectedIds.clear();
+      updateBulkBar();
+      await saveProductsArray('Deleted selected frames', true);
+    });
+
+    // Categories
     function renderCategories() {
       const list = $('catList');
       list.innerHTML = '';
@@ -823,7 +1162,7 @@
           <span style="font-weight:500;">${escapeHtml(cat)}</span>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm rename-btn">Rename</button>
-            <button type="button" class="btn btn-danger remove-btn">Delete</button>
+            <button type="button" class="btn btn-danger btn-sm remove-btn">Delete</button>
           </div>
         `;
         row.querySelector('.rename-btn').addEventListener('click', async () => {
@@ -831,51 +1170,54 @@
           if (!next || !next.trim() || next.trim() === cat) return;
           const clean = next.trim();
           categories[idx] = clean;
-          catalog.forEach(item => { if (item.category === cat) item.category = clean; });
+          products.forEach(item => { if (item.category === cat) item.category = clean; });
           if (activeFilter === cat) activeFilter = clean;
-          await persistCatalog('Category renamed');
+          await saveProductsArray('Category renamed');
         });
-        row.querySelector('.remove-btn').addEventListener('click', async () => {
+        row.querySelector('.remove-btn').addEventListener('click', () => {
           if (!confirm(`Delete category "${cat}"?`)) return;
           categories.splice(idx, 1);
           if (activeFilter === cat) activeFilter = 'All';
-          await persistCatalog('Category deleted');
+          renderAll();
+          showToast('Category removed');
         });
         list.appendChild(row);
       });
     }
 
-    function populateCategorySelect(selected) {
-      const sel = $('frameCategory');
-      sel.innerHTML = '';
-      categories.forEach(cat => {
-        const opt = document.createElement('option');
-        opt.value = cat;
-        opt.textContent = cat;
-        if (cat === selected) opt.selected = true;
-        sel.appendChild(opt);
+    function populateCategorySelects(selected) {
+      [$('frameCategory'), $('bulkCategory')].forEach(sel => {
+        if (!sel) return;
+        sel.innerHTML = '';
+        categories.forEach(cat => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          if (cat === selected) opt.selected = true;
+          sel.appendChild(opt);
+        });
       });
     }
 
-    // Add Category
-    $('addCatBtn').addEventListener('click', async () => {
+    $('addCatBtn').addEventListener('click', () => {
       const val = $('newCatInput').value.trim();
       if (!val) return;
       if (!categories.includes(val)) {
         categories.push(val);
         $('newCatInput').value = '';
-        await persistCatalog('Category added');
+        renderAll();
+        showToast('Category added');
       }
     });
 
-    // Modal Open / Close
-    $('openAddModalBtn').addEventListener('click', () => {
+    // Add / Edit Frame Sheet
+    $('dockAddBtn').addEventListener('click', () => {
       $('modalTitle').textContent = 'Add Resin Frame';
       $('editFrameId').value = '';
       $('frameTitle').value = '';
       currentPhotos = [];
       renderPhotoPreviews();
-      populateCategorySelect(activeFilter !== 'All' ? activeFilter : categories[0]);
+      populateCategorySelects(activeFilter !== 'All' ? activeFilter : (categories[0] || 'Memorial Keepsake'));
       $('frameModal').classList.add('open');
     });
 
@@ -883,9 +1225,9 @@
       $('modalTitle').textContent = 'Edit Resin Frame';
       $('editFrameId').value = item.id;
       $('frameTitle').value = item.title || '';
-      currentPhotos = [...(item.photos || (item.image ? [item.image] : []))];
+      currentPhotos = getItemImages(item).map(url => ({ preview: url, url }));
       renderPhotoPreviews();
-      populateCategorySelect(item.category);
+      populateCategorySelects(item.category);
       $('frameModal').classList.add('open');
     }
 
@@ -894,7 +1236,6 @@
       if (e.target === $('frameModal')) $('frameModal').classList.remove('open');
     });
 
-    // Save Frame (Instant Live)
     $('frameForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!currentPhotos.length) {
@@ -903,55 +1244,113 @@
       }
       const btn = $('saveFrameBtn');
       btn.disabled = true;
-      btn.textContent = 'Publishing Live...';
+      btn.textContent = 'Uploading & Publishing...';
       try {
+        const uploadedUrls = [];
+        for (const p of currentPhotos) {
+          if (p.url) uploadedUrls.push(p.url);
+          else if (p.blob) uploadedUrls.push(await uploadBlobToMedia(p.blob));
+        }
+
         const id = $('editFrameId').value || ('frame_' + Date.now());
         const title = $('frameTitle').value.trim();
         const category = $('frameCategory').value;
+        const existingIdx = products.findIndex(p => p.id === id);
+        const existing = existingIdx >= 0 ? products[existingIdx] : {};
+
         const entry = {
+          ...existing,
           id,
           title,
           category,
-          photos: currentPhotos,
-          image: currentPhotos[0],
+          images: uploadedUrls,
+          image: uploadedUrls[0] || '',
           hidden: false,
           updatedAt: new Date().toISOString()
         };
 
-        const existingIdx = catalog.findIndex(i => i.id === id);
-        if (existingIdx >= 0) {
-          catalog[existingIdx] = { ...catalog[existingIdx], ...entry };
-        } else {
-          catalog.unshift(entry);
-        }
+        if (existingIdx >= 0) products[existingIdx] = entry;
+        else products.unshift(entry);
 
-        await persistCatalog('Live on TogetherTales.in');
+        await saveProductsArray('Live on TogetherTales.in');
         $('frameModal').classList.remove('open');
       } catch (err) {
-        showToast('Save failed — try again');
+        showToast(err.message || 'Save failed');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Save & Publish Live';
       }
     });
 
-    // Delete Frame
-    async function deleteFrame(id) {
-      if (!confirm('Remove this frame from TogetherTales.in?')) return;
-      catalog = catalog.filter(i => i.id !== id);
-      await persistCatalog('Frame removed');
-    }
+    // Bulk Photo Modal
+    $('dockBulkBtn').addEventListener('click', () => {
+      $('bulkStatus').textContent = '';
+      populateCategorySelects(activeFilter !== 'All' ? activeFilter : (categories[0] || 'Memorial Keepsake'));
+      $('bulkModal').classList.add('open');
+    });
+    $('closeBulkBtn').addEventListener('click', () => $('bulkModal').classList.remove('open'));
+    $('bulkModal').addEventListener('click', (e) => {
+      if (e.target === $('bulkModal')) $('bulkModal').classList.remove('open');
+    });
 
-    // Import existing seed if empty
-    $('importDefaultBtn').addEventListener('click', async () => {
+    $('bulkUploadBox').addEventListener('click', () => $('bulkPhotoInput').click());
+    $('bulkPhotoInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+      e.target.value = '';
+      if (!files.length) return;
+      const cat = $('bulkCategory').value;
+      $('bulkStatus').textContent = `Uploading 0 of ${files.length}...`;
       try {
-        const res = await api('/api/import', { method: 'POST' });
-        if (res.ok) {
-          await loadCatalog();
-          showToast('Catalog imported');
+        for (let i = 0; i < files.length; i++) {
+          $('bulkStatus').textContent = `Processing ${i + 1} of ${files.length}...`;
+          const processed = await processImageTo4x5(files[i]);
+          const mediaUrl = await uploadBlobToMedia(processed.blob);
+          const cleanName = files[i].name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || `Resin Frame ${i + 1}`;
+          products.unshift({
+            id: 'frame_' + Date.now() + '_' + i,
+            title: cleanName,
+            category: cat,
+            images: [mediaUrl],
+            image: mediaUrl,
+            hidden: false,
+            updatedAt: new Date().toISOString()
+          });
         }
-      } catch {
-        showToast('Add your first frame using the button below');
+        await saveProductsArray(`Published ${files.length} frames`);
+        $('bulkStatus').textContent = `Done — ${files.length} frames live.`;
+      } catch (err) {
+        $('bulkStatus').textContent = err.message || 'Bulk upload failed';
+      }
+    });
+
+    // Backup Export & Restore
+    $('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ categories, products }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `togethertales-catalog-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup downloaded');
+    });
+
+    $('importJsonTrigger').addEventListener('click', () => $('importJsonInput').click());
+    $('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const items = Array.isArray(parsed) ? parsed : (parsed.products || parsed.items || []);
+        if (!Array.isArray(items)) throw new Error('Invalid backup format');
+        products = items;
+        if (Array.isArray(parsed.categories) && parsed.categories.length) {
+          categories = [...new Set([...categories, ...parsed.categories])];
+        }
+        await saveProductsArray('Backup restored');
+      } catch (err) {
+        showToast(err.message || 'Invalid JSON file');
       }
     });
 
@@ -960,8 +1359,9 @@
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
     }
+    function escapeAttr(str) { return escapeHtml(str); }
 
-    if (token) enterApp();
+    checkSessionAndLoad();
   </script>
 </body>
 </html>
